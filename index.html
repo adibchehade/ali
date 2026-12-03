@@ -93,6 +93,12 @@
   @keyframes cheerglow { 0%,100% { box-shadow:0 0 0 0 rgba(251,191,36,.0); } 50% { box-shadow:0 0 18px 4px rgba(251,191,36,.55); } }
   @keyframes cheerstar { 0%,100% { transform:scale(1) rotate(0); } 50% { transform:scale(1.25) rotate(15deg); } }
   @media (prefers-reduced-motion: reduce) { .news .ticker { animation:none; white-space:normal; padding:10px 14px; } .news .ticker span { display:block; padding:2px 0; } .news .tagl i { animation:none; } .cheer, .cheer .star { animation:none; } }
+  .rmbar { height:6px; border-radius:3px; background:var(--card-border); overflow:hidden; margin:0 2px 8px; }
+  .rmbar i { display:block; height:100%; width:0; background:var(--accent); }
+  details.rmall { margin-top:8px; }
+  details.rmall > summary { cursor:pointer; color:var(--accent-text); font-size:13px; padding:4px 2px; }
+  .row[data-rdate].past { opacity:.5; }
+  .row[data-rdate].today { border-color:var(--accent-text); box-shadow:inset 3px 0 0 var(--accent-text); background:var(--card-hover); }
   details.archive { background:var(--panel); border:1px solid var(--panel-border); border-radius:14px; margin-bottom:14px; }
   details.archive > summary { list-style:none; cursor:pointer; padding:12px 16px; display:flex; align-items:baseline; gap:10px; }
   details.archive > summary::-webkit-details-marker { display:none; }
@@ -127,7 +133,7 @@
       --text:#1B1F24; --muted:#5B6370; --accent:#0067C0; --on-accent:#fff; --accent-text:#0067C0; --check:#9AA1AB;
       --ok-fg:#11703A; --ok-bg:#DCF5E5; --warn-fg:#8A5300; --warn-bg:#FCEFD3; --off-fg:#5B6370; --off-bg:#ECEEF1; --work-fg:#0067C0; --work-bg:#E1EEFB; }
     .wrap { max-width:none; padding:0; }
-    .tools, .status, .news, .cheer, details.archive { display:none; }
+    .tools, .status, .news, .cheer, details.archive, #rmnext { display:none; }
     .row.past { opacity:1; } .row.now { box-shadow:none; border-color:var(--card-border); }
     .panel { break-inside:avoid; } .row { padding:6px 12px; margin-top:4px; }
     * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
@@ -265,6 +271,64 @@
     <div class="row k-free" data-dow="7" data-s="20:15" data-e="24:00"><span class="nobox"></span><span class="when">20:15 onward</span><span class="what"><span class="title">Dinner and weekly wind-down before Monday</span></span><span class="pill off">Free / Rest</span></div>
   </section>
 
+  <section class="panel" id="roadmap">
+    <header><span class="label">CS110 roadmap · Point Zero to Mastery</span><span class="tag" id="rmtag">50 days · Thu 3 Dec – Thu 21 Jan · in the daily Programming Foundation block</span></header>
+    <div class="rmbar"><i id="rmfill"></i></div>
+    <div id="rmnext"></div>
+    <details class="rmall"><summary>Show the full roadmap</summary>
+      <div class="row k-study" data-rdate="2026-12-03"><span class="nobox"></span><span class="when">Day 1 · Thu 3 Dec<br>12:30 – 13:30</span><span class="what"><span class="title">Point Zero — SDLC, structured programming basics &amp; first Python execution</span><span class="sub">Topic 1</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2026-12-04"><span class="nobox"></span><span class="when">Day 2 · Fri 4 Dec<br>16:00 – 17:00</span><span class="what"><span class="title">Control flow pillars (Sequence, Selection, Iteration) + Head First Python Ch. 1</span><span class="sub">Topic 1</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2026-12-05"><span class="nobox"></span><span class="when">Day 3 · Sat 5 Dec<br>15:30 – 16:30</span><span class="what"><span class="title">“Algorithms + Data Structures = Programs” — Input/Process/Output decomposition</span><span class="sub">Topic 2</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2026-12-06"><span class="nobox"></span><span class="when">Day 4 · Sun 6 Dec<br>12:30 – 13:30</span><span class="what"><span class="title">Writing step-by-step pseudocode &amp; hand-tracing logic on paper</span><span class="sub">Topic 2</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2026-12-07"><span class="nobox"></span><span class="when">Day 5 · Mon 7 Dec<br>19:30 – 20:30</span><span class="what"><span class="title">Translating paper algorithms into working Python scripts</span><span class="sub">Topic 2</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2026-12-08"><span class="nobox"></span><span class="when">Day 6 · Tue 8 Dec<br>15:30 – 16:30</span><span class="what"><span class="title">Variables, naming conventions, data types (int, float, str, bool) &amp; type casting</span><span class="sub">Topic 3</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2026-12-09"><span class="nobox"></span><span class="when">Day 7 · Wed 9 Dec<br>15:30 – 16:30</span><span class="what"><span class="title">Arithmetic operators (+, -, *, /, //, %, **) &amp; expression precedence</span><span class="sub">Topic 3</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2026-12-10"><span class="nobox"></span><span class="when">Day 8 · Thu 10 Dec<br>12:30 – 13:30</span><span class="what"><span class="title">Relational (==, !=, &lt;, >) &amp; logical (and, or, not) operators + boolean logic</span><span class="sub">Topic 3</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2026-12-11"><span class="nobox"></span><span class="when">Day 9 · Fri 11 Dec<br>16:00 – 17:00</span><span class="what"><span class="title">Conditional branching (if, elif, else) single &amp; multi-way decision drills</span><span class="sub">Topic 3</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2026-12-12"><span class="nobox"></span><span class="when">Day 10 · Sat 12 Dec<br>15:30 – 16:30</span><span class="what"><span class="title">Nested conditionals, input validation &amp; boundary edge cases</span><span class="sub">Topic 3</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2026-12-13"><span class="nobox"></span><span class="when">Day 11 · Sun 13 Dec<br>12:30 – 13:30</span><span class="what"><span class="title">while loops (counter-controlled vs. sentinel-controlled) &amp; loop termination</span><span class="sub">Topic 3</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2026-12-14"><span class="nobox"></span><span class="when">Day 12 · Mon 14 Dec<br>19:30 – 20:30</span><span class="what"><span class="title">for loops &amp; range() — iteration &amp; accumulator patterns</span><span class="sub">Topic 3</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2026-12-15"><span class="nobox"></span><span class="when">Day 13 · Tue 15 Dec<br>15:30 – 16:30</span><span class="what"><span class="title">Loop control (break, continue) &amp; nested loops</span><span class="sub">Topic 3</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2026-12-16"><span class="nobox"></span><span class="when">Day 14 · Wed 16 Dec<br>15:30 – 16:30</span><span class="what"><span class="title">Mini-Project — Algorithm + menu-driven CLI program using conditionals &amp; loops</span><span class="sub">Topics 1–3</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2026-12-17"><span class="nobox"></span><span class="when">Day 15 · Thu 17 Dec<br>12:30 – 13:30</span><span class="what"><span class="title">Midterm Checkpoint — 60m timed coding drill on Outcomes 1–3 (no notes)</span><span class="sub">Topics 1–3</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2026-12-18"><span class="nobox"></span><span class="when">Day 16 · Fri 18 Dec<br>16:00 – 17:00</span><span class="what"><span class="title">Defining &amp; calling functions (def), execution flow &amp; docstrings</span><span class="sub">Topic 5</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2026-12-19"><span class="nobox"></span><span class="when">Day 17 · Sat 19 Dec<br>15:30 – 16:30</span><span class="what"><span class="title">Function parameters, positional/keyword arguments &amp; defaults</span><span class="sub">Topic 5</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2026-12-20"><span class="nobox"></span><span class="when">Day 18 · Sun 20 Dec<br>12:30 – 13:30</span><span class="what"><span class="title">return statements vs. print() — passing data between functions</span><span class="sub">Topic 5</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2026-12-21"><span class="nobox"></span><span class="when">Day 19 · Mon 21 Dec<br>19:30 – 20:30</span><span class="what"><span class="title">Variable scope (local vs. global) &amp; avoiding side effects</span><span class="sub">Topic 5</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2026-12-22"><span class="nobox"></span><span class="when">Day 20 · Tue 22 Dec<br>15:30 – 16:30</span><span class="what"><span class="title">Functional decomposition — splitting a problem into 4–5 helper functions</span><span class="sub">Topic 5</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2026-12-23"><span class="nobox"></span><span class="when">Day 21 · Wed 23 Dec<br>15:30 – 16:30</span><span class="what"><span class="title">Program organization, main() structure &amp; standard modules (math, random)</span><span class="sub">Topic 5</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2026-12-24"><span class="nobox"></span><span class="when">Day 22 · Thu 24 Dec<br>12:30 – 13:30</span><span class="what"><span class="title">Mastery Lab — Refactor Day 14 CLI project into modular functions</span><span class="sub">Topic 5</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2026-12-25"><span class="nobox"></span><span class="when">Day 23 · Fri 25 Dec<br>16:00 – 17:00</span><span class="what"><span class="title">Strings — indexing, slicing, immutability &amp; string methods</span><span class="sub">Topic 6</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2026-12-26"><span class="nobox"></span><span class="when">Day 24 · Sat 26 Dec<br>15:30 – 16:30</span><span class="what"><span class="title">Formatted Input/Output — input(), f-strings, decimal precision &amp; tables</span><span class="sub">Topic 6</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2026-12-27"><span class="nobox"></span><span class="when">Day 25 · Sun 27 Dec<br>12:30 – 13:30</span><span class="what"><span class="title">Lists &amp; Arrays — creation, indexing, slicing &amp; in-place updates</span><span class="sub">Topic 6</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2026-12-28"><span class="nobox"></span><span class="when">Day 26 · Mon 28 Dec<br>19:30 – 20:30</span><span class="what"><span class="title">List methods (append, pop, remove, sort) &amp; search/filter loops</span><span class="sub">Topic 6</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2026-12-29"><span class="nobox"></span><span class="when">Day 27 · Tue 29 Dec<br>15:30 – 16:30</span><span class="what"><span class="title">2D Lists (matrices) &amp; immutable Tuples for structured records</span><span class="sub">Topic 6</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2026-12-30"><span class="nobox"></span><span class="when">Day 28 · Wed 30 Dec<br>15:30 – 16:30</span><span class="what"><span class="title">Dictionaries — key-value lookups, .items() &amp; frequency counting</span><span class="sub">Topic 6</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2026-12-31"><span class="nobox"></span><span class="when">Day 29 · Thu 31 Dec<br>12:30 – 13:30</span><span class="what"><span class="title">Nested structures — lists of dictionaries queried via functions</span><span class="sub">Topic 6</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2027-01-01"><span class="nobox"></span><span class="when">Day 30 · Fri 1 Jan<br>16:00 – 17:00</span><span class="what"><span class="title">File I/O Part 1 — reading files safely with with open(..., "r")</span><span class="sub">Topic 6</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2027-01-02"><span class="nobox"></span><span class="when">Day 31 · Sat 2 Jan<br>15:30 – 16:30</span><span class="what"><span class="title">File I/O Part 2 — writing ("w") &amp; appending ("a") formatted data to files</span><span class="sub">Topic 6</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2027-01-03"><span class="nobox"></span><span class="when">Day 32 · Sun 3 Jan<br>12:30 – 13:30</span><span class="what"><span class="title">Parsing CSV/text files into lists/dicts &amp; computing summary stats</span><span class="sub">Topic 6</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2027-01-04"><span class="nobox"></span><span class="when">Day 33 · Mon 4 Jan<br>19:30 – 20:30</span><span class="what"><span class="title">Capstone Project — File-backed tracker (functions + lists/dicts + File I/O)</span><span class="sub">Topic 6</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2027-01-05"><span class="nobox"></span><span class="when">Day 34 · Tue 5 Jan<br>15:30 – 16:30</span><span class="what"><span class="title">End-to-end computational problems combining all 5 learning outcomes</span><span class="sub">Cumulative</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2027-01-06"><span class="nobox"></span><span class="when">Day 35 · Wed 6 Jan<br>15:30 – 16:30</span><span class="what"><span class="title">End-to-end computational problems combining all 5 learning outcomes</span><span class="sub">Cumulative</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2027-01-07"><span class="nobox"></span><span class="when">Day 36 · Thu 7 Jan<br>12:30 – 13:30</span><span class="what"><span class="title">End-to-end computational problems combining all 5 learning outcomes</span><span class="sub">Cumulative</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2027-01-08"><span class="nobox"></span><span class="when">Day 37 · Fri 8 Jan<br>16:00 – 17:00</span><span class="what"><span class="title">End-to-end computational problems combining all 5 learning outcomes</span><span class="sub">Cumulative</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2027-01-09"><span class="nobox"></span><span class="when">Day 38 · Sat 9 Jan<br>15:30 – 16:30</span><span class="what"><span class="title">End-to-end computational problems combining all 5 learning outcomes</span><span class="sub">Cumulative</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2027-01-10"><span class="nobox"></span><span class="when">Day 39 · Sun 10 Jan<br>12:30 – 13:30</span><span class="what"><span class="title">End-to-end computational problems combining all 5 learning outcomes</span><span class="sub">Cumulative</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2027-01-11"><span class="nobox"></span><span class="when">Day 40 · Mon 11 Jan<br>19:30 – 20:30</span><span class="what"><span class="title">End-to-end computational problems combining all 5 learning outcomes</span><span class="sub">Cumulative</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2027-01-12"><span class="nobox"></span><span class="when">Day 41 · Tue 12 Jan<br>15:30 – 16:30</span><span class="what"><span class="title">45m timed Respondus-style coding sprint (plain editor, no autocomplete) + 15m debugging</span><span class="sub">Final Prep</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2027-01-13"><span class="nobox"></span><span class="when">Day 42 · Wed 13 Jan<br>15:30 – 16:30</span><span class="what"><span class="title">45m timed Respondus-style coding sprint (plain editor, no autocomplete) + 15m debugging</span><span class="sub">Final Prep</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2027-01-14"><span class="nobox"></span><span class="when">Day 43 · Thu 14 Jan<br>12:30 – 13:30</span><span class="what"><span class="title">45m timed Respondus-style coding sprint (plain editor, no autocomplete) + 15m debugging</span><span class="sub">Final Prep</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2027-01-15"><span class="nobox"></span><span class="when">Day 44 · Fri 15 Jan<br>16:00 – 17:00</span><span class="what"><span class="title">45m timed Respondus-style coding sprint (plain editor, no autocomplete) + 15m debugging</span><span class="sub">Final Prep</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2027-01-16"><span class="nobox"></span><span class="when">Day 45 · Sat 16 Jan<br>15:30 – 16:30</span><span class="what"><span class="title">45m timed Respondus-style coding sprint (plain editor, no autocomplete) + 15m debugging</span><span class="sub">Final Prep</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2027-01-17"><span class="nobox"></span><span class="when">Day 46 · Sun 17 Jan<br>12:30 – 13:30</span><span class="what"><span class="title">45m timed Respondus-style coding sprint (plain editor, no autocomplete) + 15m debugging</span><span class="sub">Final Prep</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2027-01-18"><span class="nobox"></span><span class="when">Day 47 · Mon 18 Jan<br>19:30 – 20:30</span><span class="what"><span class="title">45m timed Respondus-style coding sprint (plain editor, no autocomplete) + 15m debugging</span><span class="sub">Final Prep</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2027-01-19"><span class="nobox"></span><span class="when">Day 48 · Tue 19 Jan<br>15:30 – 16:30</span><span class="what"><span class="title">Targeted weak-spot drills + Respondus LockDown Browser webcam/internet check</span><span class="sub">Final Polish</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2027-01-20"><span class="nobox"></span><span class="when">Day 49 · Wed 20 Jan<br>15:30 – 16:30</span><span class="what"><span class="title">Targeted weak-spot drills + Respondus LockDown Browser webcam/internet check</span><span class="sub">Final Polish</span></span><span class="pill work">CS110</span></div>
+      <div class="row k-study" data-rdate="2027-01-21"><span class="nobox"></span><span class="when">Day 50 · Thu 21 Jan<br>12:30 – 13:30</span><span class="what"><span class="title">Targeted weak-spot drills + Respondus LockDown Browser webcam/internet check</span><span class="sub">Final Polish</span></span><span class="pill work">CS110</span></div>
+    </details>
+  </section>
+
   <section class="panel">
     <header><span class="label">What to focus on, period by period</span></header>
     <div class="row"><span class="nobox"></span><span class="when">Wed 18 Nov –<br>Sun 13 Dec</span><span class="what"><span class="title">Normal weeks · Alphabet project in the Business blocks</span><span class="sub">By Sun 22 Nov: executive summary slides · by Sun 29 Nov: strategy since COVID · by Sun 6 Dec: valuation (comparables, acquisitions, DCF) · Wed 9 – Sat 12 Dec: conclusions and rehearsal with Sofie · Mon 14 Dec: present and upload</span></span><span class="pill work">Project</span></div>
@@ -334,7 +398,7 @@
   </details>
 
   <div class="status">
-    <span class="right" style="margin-left:0;width:100%;justify-content:space-between"><span id="updated">Checked against email twice a day. Last update: Thu 3 Dec 10:58 · Spain.</span><button class="link" type="button" id="clear">Clear ticks</button></span>
+    <span class="right" style="margin-left:0;width:100%;justify-content:space-between"><span id="updated">Checked against email twice a day. Last update: Thu 3 Dec 11:18 · Spain.</span><button class="link" type="button" id="clear">Clear ticks</button></span>
   </div>
 </div>
 <script>
@@ -412,6 +476,28 @@
       tg.textContent = sec.dataset.odate === day && sec.dataset.otag ? sec.dataset.otag : tg.dataset.base;
     });
   }
+  // CS110 roadmap: each date's Programming Foundation block shows that day's topic
+  var RM = {};
+  document.querySelectorAll('.row[data-rdate]').forEach(function (r, i) { RM[r.dataset.rdate] = { n: i + 1, t: r.querySelector('.title').textContent, k: r.querySelector('.sub').textContent, r: r }; });
+  function roadmap(today) {
+    var key = today + '|' + (weekDates.k || ''); if (roadmap.k === key) return; roadmap.k = key;
+    document.querySelectorAll('.wday').forEach(function (sec) {
+      sec.querySelectorAll('.row').forEach(function (r) {
+        var ti = r.querySelector('.title'); if (!ti || ti.textContent.indexOf('Programming Foundation (CS110)') !== 0) return;
+        var sb = r.querySelector('.sub'); if (!sb) return;
+        if (sb.dataset.base === undefined) sb.dataset.base = sb.textContent;
+        var e = RM[r.dataset.only || sec.dataset.day];
+        sb.textContent = e ? 'Roadmap Day ' + e.n + ' · ' + e.k + ': ' + e.t : sb.dataset.base;
+      });
+    });
+    var all = Object.keys(RM).sort(), done = 0, box = document.getElementById('rmnext'); box.textContent = '';
+    all.forEach(function (d) { var r = RM[d].r; r.classList.toggle('past', d < today); r.classList.toggle('today', d === today); if (d < today) done++; });
+    document.getElementById('rmfill').style.width = Math.round(100 * Math.min(done + (RM[today] ? 1 : 0), all.length) / all.length) + '%';
+    var e = RM[today], tag = document.getElementById('rmtag');
+    if (e) tag.textContent = 'Day ' + e.n + ' of ' + all.length + ' today · Thu 3 Dec – Thu 21 Jan';
+    else if (today > all[all.length - 1]) tag.textContent = 'All ' + all.length + ' days done';
+    all.filter(function (d) { return d >= today; }).slice(0, 7).forEach(function (d) { var c = RM[d].r.cloneNode(true); c.removeAttribute('data-rdate'); c.classList.remove('today', 'past'); if (d === today) c.classList.add('now'); box.appendChild(c); });
+  }
   function mark() {
     var today = spain({ year: 'numeric', month: '2-digit', day: '2-digit' }, 'en-CA');
     var now = today + ' ' + spain({ hour: '2-digit', minute: '2-digit', hour12: false });
@@ -421,7 +507,7 @@
       r.classList.toggle('past', e <= now); r.classList.toggle('now', on);
       if (on) cur = r; else if (!nxt && s > now) nxt = r;
     });
-    weekDates(); overrides(); loadWeek(); summary();
+    weekDates(); overrides(); roadmap(today); loadWeek(); summary();
     var ch = document.getElementById('cheer'); if (ch) ch.hidden = today > ch.dataset.until;
     var dow = (new Date(today + 'T12:00:00Z').getUTCDay() + 6) % 7 + 1, hm = now.slice(11), inRange = today >= '2026-11-23' && today <= WEND;
     document.querySelectorAll('.row[data-dow]').forEach(function (r) { r.classList.toggle('now', inRange && +r.dataset.dow === dow && r.dataset.s <= hm && hm < r.dataset.e); });
