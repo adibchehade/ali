@@ -62,6 +62,8 @@
   .row:has(input:checked) .title { text-decoration:line-through; text-decoration-color:var(--muted); }
   .pill { font-size:11px; font-weight:600; padding:3px 10px; border-radius:10px; white-space:nowrap; }
   .pill.ok { color:var(--ok-fg); background:var(--ok-bg); } .pill.warn { color:var(--warn-fg); background:var(--warn-bg); }
+  .row.missing { background:var(--warn-bg); border-color:var(--warn-fg); }
+  .row.missing .pill { box-shadow:inset 0 0 0 1px var(--warn-fg); }
   .pill.off { color:var(--off-fg); background:var(--off-bg); } .pill.work { color:var(--work-fg); background:var(--work-bg); }
   input[type=checkbox] { appearance:none; -webkit-appearance:none; width:18px; height:18px; margin:0; border:1.5px solid var(--check); border-radius:5px; cursor:pointer; display:grid; place-content:center; }
   input[type=checkbox]:hover { border-color:var(--accent-text); }
@@ -235,8 +237,8 @@
   function spain(o, loc) { return new Intl.DateTimeFormat(loc || 'en-GB', Object.assign({ timeZone: 'Europe/Madrid' }, o)).format(new Date()); }
   function fmtDay(d) { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).replace(',', ''); }
   function pillHtml(p, extra) { return '<span class="pill ' + p[0] + '"' + (extra || '') + '>' + p[1] + '</span>'; }
-  function plainRow(when, title, sub, pill, extra) {
-    return '<div class="row"><span class="nobox"></span><span class="when">' + when + '</span><span class="what"><span class="title">' + title + '</span>' + (sub ? '<span class="sub">' + sub + '</span>' : '') + '</span>' + pillHtml(pill, extra) + '</div>';
+  function plainRow(when, title, sub, pill, extra, cls) {
+    return '<div class="row' + (cls ? ' ' + cls : '') + '"><span class="nobox"></span><span class="when">' + when + '</span><span class="what"><span class="title">' + title + '</span>' + (sub ? '<span class="sub">' + sub + '</span>' : '') + '</span>' + pillHtml(pill, extra) + '</div>';
   }
   var A = []; // vacation ranges (no study, no classes)
   function awayFor(ds) { return A.filter(function (a) { return ds >= a.from && ds <= a.to; })[0]; }
@@ -257,7 +259,7 @@
     var m = D.meta || {}; A = D.away || [];
     if (m.subtitle) document.getElementById('subtitle').textContent = m.subtitle;
     document.getElementById('exams').innerHTML = D.exams.map(function (x) {
-      return plainRow(x.when, x.title, x.sub, x.pill, x.countdown ? ' data-countdown="' + x.countdown + '"' : '');
+      return plainRow(x.when, x.title, x.sub, x.pill, x.countdown ? ' data-countdown="' + x.countdown + '"' : '', x.missing ? 'missing' : '');
     }).join('');
     document.getElementById('wkhead').innerHTML = D.weekly.heading + ' <span>' + D.weekly.sub + '</span>';
     document.getElementById('wdays').innerHTML = D.weekly.days.map(function (d, i) {
@@ -338,7 +340,8 @@
     // One-day overrides: rows with data-only="YYYY-MM-DD" replace that weekday's usual rows on that date only
     function overrides() {
       document.querySelectorAll('.wday').forEach(function (sec) {
-        var day = sec.dataset.day, aw = awayFor(day), has = !!sec.querySelector('.row[data-only="' + day + '"]');
+        var day = sec.dataset.day, aw = awayFor(day), has = !!sec.querySelector('.row[data-only="' + day + '"]') || !!(OV[sec.dataset.dow] || {})[day];
+        sec.dataset.empty = (has && !sec.querySelector('.row[data-only="' + day + '"]')) ? '1' : '';
         sec.querySelectorAll('.row').forEach(function (r) { r.hidden = r.dataset.away ? !aw : aw ? true : r.dataset.only ? r.dataset.only !== day : has; });
         var tg = sec.querySelector('header .tag'); if (!tg) return;
         if (!tg.dataset.base) tg.dataset.base = tg.textContent;
@@ -380,7 +383,7 @@
       document.querySelectorAll('.row[data-dow]').forEach(function (r) { r.classList.toggle('now', inRange && +r.dataset.dow === dow && r.dataset.s <= hm && hm < r.dataset.e); });
       document.querySelectorAll('.day, .wday').forEach(function (d) { d.classList.toggle('is-today', d.dataset.day === today); });
       // Weekly plan: days of this week that are over leave the plan (they are kept, hour by hour, in the Archive below)
-      document.querySelectorAll('.wday').forEach(function (d) { d.hidden = !!d.dataset.day && d.dataset.day < today; });
+      document.querySelectorAll('.wday').forEach(function (d) { d.hidden = (!!d.dataset.day && d.dataset.day < today) || !!d.dataset.empty; });
       document.querySelectorAll('[data-countdown]').forEach(function (el) {
         var n = Math.round((Date.parse(el.dataset.countdown) - Date.parse(today)) / 864e5);
         if (n < 0 && !el.dataset.after) { el.className = 'pill off'; }
@@ -408,6 +411,7 @@
         var sm = document.createElement('summary'), lb = document.createElement('span'), tg = document.createElement('span');
         lb.className = 'label'; lb.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' }).format(d).replace(',', '');
         var aw = awayFor(ds), ov = (OV[wdow] || {})[ds], hasO = !!src.querySelector('.row[data-only="' + ds + '"]'), htg = src.querySelector('header .tag');
+        if (ov && !hasO) continue; // day removed from the plan (empty override)
         tg.className = 'tag'; tg.textContent = aw && aw.tag ? aw.tag : ov && ov.tag ? ov.tag : htg ? (htg.dataset.base || htg.textContent) : '';
         var hb = 0, hd = 0;
         sm.appendChild(lb); sm.appendChild(tg); det.appendChild(sm);
