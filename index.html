@@ -47,7 +47,7 @@
   .wday.is-today { border-color:var(--accent-text); }
   .wday.is-today .today { display:inline-block; }
   .day.is-today .today { display:inline-block; }
-  .row { display:grid; grid-template-columns:18px 122px 1fr auto; align-items:center; gap:12px; background:var(--card); border:1px solid var(--card-border); border-radius:10px; padding:10px 14px; margin-top:6px; }
+  .row { display:grid; grid-template-columns:18px 122px 1fr auto; align-items:center; gap:12px 16px; background:var(--card); border:1px solid var(--card-border); border-radius:10px; padding:10px 14px; margin-top:6px; }
   .row[hidden] { display:none; }
   label.row:has(input) { cursor:pointer; }
   label.row:has(input):hover { background:var(--card-hover); }
@@ -58,7 +58,7 @@
   .title { display:block; font-weight:600; }
   .k-free .title, .k-rest .title, .k-travel .title { font-weight:400; }
   .sub { display:block; color:var(--muted); font-size:12px; margin-top:1px; }
-  .row[data-dow] + .row[data-dow]:not([data-dow="1"]) { }
+  .what { min-width:0; }
   .row:has(input:checked) .title { text-decoration:line-through; text-decoration-color:var(--muted); }
   .pill { font-size:11px; font-weight:600; padding:3px 10px; border-radius:10px; white-space:nowrap; }
   .pill.ok { color:var(--ok-fg); background:var(--ok-bg); } .pill.warn { color:var(--warn-fg); background:var(--warn-bg); }
@@ -85,20 +85,17 @@
   .news .ticker span::before { content:"\25CF"; margin-right:12px; font-size:9px; vertical-align:middle; }
   @keyframes scroll { from { transform:translateX(0); } to { transform:translateX(-100%); } }
   @keyframes blink { to { visibility:hidden; } }
-  .cheer { display:flex; align-items:center; gap:14px; border-radius:12px; padding:12px 16px; margin-bottom:14px; color:#1B1F24; background:linear-gradient(110deg,#FBBF24 0%,#FDE68A 25%,#4ADE80 50%,#FDE68A 75%,#FBBF24 100%); background-size:300% 100%; animation:cheerbg 6s linear infinite, cheerglow 1.6s ease-in-out infinite; }
-  .cheer .star { font-size:28px; line-height:1; animation:cheerstar 1.2s ease-in-out infinite; }
-  .cheer b { display:block; font-size:16px; }
-  .cheer span { font-size:13px; }
-  @keyframes cheerbg { to { background-position:-300% 0; } }
-  @keyframes cheerglow { 0%,100% { box-shadow:0 0 0 0 rgba(251,191,36,.0); } 50% { box-shadow:0 0 18px 4px rgba(251,191,36,.55); } }
-  @keyframes cheerstar { 0%,100% { transform:scale(1) rotate(0); } 50% { transform:scale(1.25) rotate(15deg); } }
-  @media (prefers-reduced-motion: reduce) { .news .ticker { animation:none; white-space:normal; padding:10px 14px; } .news .ticker span { display:block; padding:2px 0; } .news .tagl i { animation:none; } .cheer, .cheer .star { animation:none; } }
+  @media (prefers-reduced-motion: reduce) { .news .ticker { animation:none; white-space:normal; padding:10px 14px; } .news .ticker span { display:block; padding:2px 0; } .news .tagl i { animation:none; } }
   .rmbar { height:6px; border-radius:3px; background:var(--card-border); overflow:hidden; margin:0 2px 8px; }
   .rmbar i { display:block; height:100%; width:0; background:var(--accent); }
   details.rmall { margin-top:8px; }
   details.rmall > summary { cursor:pointer; color:var(--accent-text); font-size:13px; padding:4px 2px; }
   .row[data-rdate].past { opacity:.5; }
-  .row[data-rdate].today { border-color:var(--accent-text); box-shadow:inset 3px 0 0 var(--accent-text); background:var(--card-hover); }
+  .row[data-rdate].rm-today { border-color:var(--accent-text); box-shadow:inset 3px 0 0 var(--accent-text); background:var(--card-hover); }
+  @media (min-width:641px) {
+    .row[data-rdate], #rmnext .row { grid-template-columns:18px 164px 1fr auto; }
+    .row[data-rdate] .when, #rmnext .row .when { padding-right:6px; }
+  }
   details.archive { background:var(--panel); border:1px solid var(--panel-border); border-radius:14px; margin-bottom:14px; }
   details.archive > summary { list-style:none; cursor:pointer; padding:12px 16px; display:flex; align-items:baseline; gap:10px; }
   details.archive > summary::-webkit-details-marker { display:none; }
@@ -133,7 +130,7 @@
       --text:#1B1F24; --muted:#5B6370; --accent:#0067C0; --on-accent:#fff; --accent-text:#0067C0; --check:#9AA1AB;
       --ok-fg:#11703A; --ok-bg:#DCF5E5; --warn-fg:#8A5300; --warn-bg:#FCEFD3; --off-fg:#5B6370; --off-bg:#ECEEF1; --work-fg:#0067C0; --work-bg:#E1EEFB; }
     .wrap { max-width:none; padding:0; }
-    .tools, .status, .news, .cheer, details.archive, #rmnext { display:none; }
+    .tools, .status, .news, details.archive, #rmnext { display:none; }
     .row.past { opacity:1; } .row.now { box-shadow:none; border-color:var(--card-border); }
     .panel { break-inside:avoid; } .row { padding:6px 12px; margin-top:4px; }
     * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
@@ -152,7 +149,7 @@
     <div class="logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7v14M13 7c-2-1.6-5-2-8-1.6v13c3-.4 6 0 8 1.6M13 7c2-1.6 5-2 8-1.6v13c-3-.4-6 0-8 1.6"/></svg></div>
     <div class="ttl">
       <h1>Ali's Study Plan</h1>
-      <p>Fall 2026 at Schiller Madrid · exams, a weekly study plan for all four subjects, and classes until the end of the semester.</p>
+      <p id="subtitle">Fall 2026 at Schiller Madrid</p>
     </div>
     <div class="tools">
       <div class="swatches" id="swatches" role="group" aria-label="Theme"></div>
@@ -166,237 +163,42 @@
 
   <section class="panel">
     <header><span class="label">Exams &amp; deadlines</span><span class="tag">All four subjects</span></header>
-    <div class="row"><span class="nobox"></span><span class="when">Mon 14 Dec<br>in class</span><span class="what"><span class="title">International Business midterm project · GEB1350</span><span class="sub">Ali + Sofie Z. present <b>Alphabet</b> to Jose Velasco · upload to Blackboard the same day · executive summary (8–12 slides), strategy since COVID, valuation (comparable companies, comparable acquisitions, DCF), conclusions</span></span><span class="pill warn" data-countdown="2026-12-14">Exam</span></div>
-    <div class="row"><span class="nobox"></span><span class="when">By Fri 22 Jan</span><span class="what"><span class="title">Final exams · all subjects</span><span class="sub">Dates not announced yet · the term ends Fri 22 Jan 2027 · the Spanish final has an oral part</span></span><span class="pill off">Not announced</span></div>
+    <div id="exams"></div>
   </section>
 
   <div id="weekly">
-  <h2 class="group">Weekly plan · from Mon 23 Nov · repeats every week <span>32 h study · 15 h class · 7 gym sessions a week · all four subjects every day · all study done before the gym (gym closes 00:00 weekdays, 21:00 weekends) · ticks reset every Monday</span></h2>
-  <section class="panel wday" data-dow="1" data-odate="2026-12-07" data-otag="Holiday · no classes · 4 h study · gym 22:30">
-    <header><span class="label"><span class="wd" data-dow="1" data-long="1">Monday</span></span><span class="tag">University · 6 h class · 4 h study · gym 22:30</span><span class="today">Today</span></header>
-    <label class="row k-study" data-dow="1" data-s="10:00" data-e="11:00"><input type="checkbox" data-wid="1-10:00" data-group="study" aria-label="Done: International Business Mon 10:00"><span class="when">10:00 – 11:00</span><span class="what"><span class="title">International Business (GEB1350) · study</span><span class="sub">1h pre-lecture prep</span></span><span class="pill work">Study</span></label>
-    <div class="row k-free" data-dow="1" data-s="11:00" data-e="12:00"><span class="nobox"></span><span class="when">11:00 – 12:00</span><span class="what"><span class="title">Lunch and commute to campus</span></span><span class="pill off">Free / Rest</span></div>
-    <div class="row k-class" data-dow="1" data-s="12:00" data-e="15:00"><span class="nobox"></span><span class="when">12:00 – 15:00</span><span class="what"><span class="title">International Business (GEB1350) · class</span></span><span class="pill ok">Class</span></div>
-    <div class="row k-class" data-dow="1" data-s="15:00" data-e="18:00"><span class="nobox"></span><span class="when">15:00 – 18:00</span><span class="what"><span class="title">Spanish (SP101) · class</span></span><span class="pill ok">Class</span></div>
-    <div class="row k-free" data-dow="1" data-s="18:00" data-e="18:30"><span class="nobox"></span><span class="when">18:00 – 18:30</span><span class="what"><span class="title">Post-class rest and decompression</span></span><span class="pill off">Free / Rest</span></div>
-    <label class="row k-study" data-dow="1" data-s="18:30" data-e="19:30"><input type="checkbox" data-wid="1-18:30" data-group="study" aria-label="Done: Spanish Mon 18:30"><span class="when">18:30 – 19:30</span><span class="what"><span class="title">Spanish (SP101) · study</span><span class="sub">1h</span></span><span class="pill work">Study</span></label>
-    <label class="row k-study" data-dow="1" data-s="19:30" data-e="20:30"><input type="checkbox" data-wid="1-19:30" data-group="study" aria-label="Done: Programming Foundation Mon 19:30"><span class="when">19:30 – 20:30</span><span class="what"><span class="title">Programming Foundation (CS110) · study</span><span class="sub">1h · pre-lecture reading (Head First Python) + paper algorithm design</span></span><span class="pill work">Study</span></label>
-    <div class="row k-free" data-dow="1" data-s="20:30" data-e="21:30"><span class="nobox"></span><span class="when">20:30 – 21:30</span><span class="what"><span class="title">Dinner · 1h break between study blocks</span></span><span class="pill off">Free / Rest</span></div>
-    <label class="row k-study" data-dow="1" data-s="21:30" data-e="22:30"><input type="checkbox" data-wid="1-21:30" data-group="study" aria-label="Done: English Composition Mon 21:30"><span class="when">21:30 – 22:30</span><span class="what"><span class="title">English Composition (EN113) · study</span><span class="sub">1h · completes all 4h of study</span></span><span class="pill work">Study</span></label>
-    <label class="row k-gym" data-dow="1" data-s="22:30" data-e="23:45"><input type="checkbox" data-wid="1-22:30" data-group="gym" aria-label="Done: gym Mon 22:30"><span class="when">22:30 – 23:45</span><span class="what"><span class="title">Gym session</span><span class="sub">Evening workout · Finishes before the 00:00 weekday closing</span></span><span class="pill warn">Gym</span></label>
-    <div class="row k-free" data-dow="1" data-s="23:45" data-e="24:00"><span class="nobox"></span><span class="when">23:45 onward</span><span class="what"><span class="title">Shower and sleep</span></span><span class="pill off">Free / Rest</span></div>
-    <label class="row k-study" data-dow="1" data-only="2026-12-07" data-s="10:00" data-e="11:00"><input type="checkbox" data-wid="1-2026-12-07-10:00" data-group="study" aria-label="Done: International Business Mon 10:00"><span class="when">10:00 – 11:00</span><span class="what"><span class="title">International Business (GEB1350) · study</span><span class="sub">1h</span></span><span class="pill work">Study</span></label>
-    <div class="row k-free" data-dow="1" data-only="2026-12-07" data-s="11:00" data-e="18:30"><span class="nobox"></span><span class="when">11:00 – 18:30</span><span class="what"><span class="title">Holiday · no classes</span><span class="sub">Spanish class is made up on Thu 10 Dec · no International Business make-up announced</span></span><span class="pill off">Holiday</span></div>
-    <label class="row k-study" data-dow="1" data-only="2026-12-07" data-s="18:30" data-e="19:30"><input type="checkbox" data-wid="1-2026-12-07-18:30" data-group="study" aria-label="Done: Spanish Mon 18:30"><span class="when">18:30 – 19:30</span><span class="what"><span class="title">Spanish (SP101) · study</span><span class="sub">1h</span></span><span class="pill work">Study</span></label>
-    <label class="row k-study" data-dow="1" data-only="2026-12-07" data-s="19:30" data-e="20:30"><input type="checkbox" data-wid="1-2026-12-07-19:30" data-group="study" aria-label="Done: Programming Foundation Mon 19:30"><span class="when">19:30 – 20:30</span><span class="what"><span class="title">Programming Foundation (CS110) · study</span><span class="sub">1h · pre-lecture reading (Head First Python) + paper algorithm design</span></span><span class="pill work">Study</span></label>
-    <div class="row k-free" data-dow="1" data-only="2026-12-07" data-s="20:30" data-e="21:30"><span class="nobox"></span><span class="when">20:30 – 21:30</span><span class="what"><span class="title">Dinner · 1h break between study blocks</span></span><span class="pill off">Free / Rest</span></div>
-    <label class="row k-study" data-dow="1" data-only="2026-12-07" data-s="21:30" data-e="22:30"><input type="checkbox" data-wid="1-2026-12-07-21:30" data-group="study" aria-label="Done: English Composition Mon 21:30"><span class="when">21:30 – 22:30</span><span class="what"><span class="title">English Composition (EN113) · study</span><span class="sub">1h · completes all 4h of study</span></span><span class="pill work">Study</span></label>
-    <label class="row k-gym" data-dow="1" data-only="2026-12-07" data-s="22:30" data-e="23:45"><input type="checkbox" data-wid="1-2026-12-07-22:30" data-group="gym" aria-label="Done: gym Mon 22:30"><span class="when">22:30 – 23:45</span><span class="what"><span class="title">Gym session</span><span class="sub">Evening workout · Finishes before the 00:00 weekday closing</span></span><span class="pill warn">Gym</span></label>
-    <div class="row k-free" data-dow="1" data-only="2026-12-07" data-s="23:45" data-e="24:00"><span class="nobox"></span><span class="when">23:45 onward</span><span class="what"><span class="title">Shower and sleep</span></span><span class="pill off">Free / Rest</span></div>
-  </section>
-  <section class="panel wday" data-dow="2" data-odate="2026-12-08" data-otag="Holiday · no classes expected · 4 h study · gym 20:30">
-    <header><span class="label"><span class="wd" data-dow="2" data-long="1">Tuesday</span></span><span class="tag">University · 6 h class · 4 h study · gym 20:30</span><span class="today">Today</span></header>
-    <div class="row k-free" data-dow="2" data-s="07:30" data-e="09:00"><span class="nobox"></span><span class="when">07:30 – 09:00</span><span class="what"><span class="title">Morning routine, breakfast and commute</span></span><span class="pill off">Free / Rest</span></div>
-    <div class="row k-class" data-dow="2" data-s="09:00" data-e="12:00"><span class="nobox"></span><span class="when">09:00 – 12:00</span><span class="what"><span class="title">Programming Foundation (CS110) · class</span></span><span class="pill ok">Class</span></div>
-    <div class="row k-class" data-dow="2" data-s="12:00" data-e="15:00"><span class="nobox"></span><span class="when">12:00 – 15:00</span><span class="what"><span class="title">English Composition (EN113) · class</span></span><span class="pill ok">Class</span></div>
-    <div class="row k-free" data-dow="2" data-s="15:00" data-e="15:30"><span class="nobox"></span><span class="when">15:00 – 15:30</span><span class="what"><span class="title">Post-class lunch</span></span><span class="pill off">Free / Rest</span></div>
-    <label class="row k-study" data-dow="2" data-s="15:30" data-e="16:30"><input type="checkbox" data-wid="2-15:30" data-group="study" aria-label="Done: Programming Foundation Tue 15:30"><span class="when">15:30 – 16:30</span><span class="what"><span class="title">Programming Foundation (CS110) · study</span><span class="sub">1h · same-day lab: rebuild the morning lecture code from scratch</span></span><span class="pill work">Study</span></label>
-    <label class="row k-study" data-dow="2" data-s="16:30" data-e="17:30"><input type="checkbox" data-wid="2-16:30" data-group="study" aria-label="Done: English Composition Tue 16:30"><span class="when">16:30 – 17:30</span><span class="what"><span class="title">English Composition (EN113) · study</span><span class="sub">1h</span></span><span class="pill work">Study</span></label>
-    <div class="row k-free" data-dow="2" data-s="17:30" data-e="18:30"><span class="nobox"></span><span class="when">17:30 – 18:30</span><span class="what"><span class="title">1h break between 2h study blocks</span></span><span class="pill off">Free / Rest</span></div>
-    <label class="row k-study" data-dow="2" data-s="18:30" data-e="19:30"><input type="checkbox" data-wid="2-18:30" data-group="study" aria-label="Done: International Business Tue 18:30"><span class="when">18:30 – 19:30</span><span class="what"><span class="title">International Business (GEB1350) · study</span><span class="sub">1h</span></span><span class="pill work">Study</span></label>
-    <label class="row k-study" data-dow="2" data-s="19:30" data-e="20:30"><input type="checkbox" data-wid="2-19:30" data-group="study" aria-label="Done: Spanish Tue 19:30"><span class="when">19:30 – 20:30</span><span class="what"><span class="title">Spanish (SP101) · study</span><span class="sub">1h · completes all 4h of study</span></span><span class="pill work">Study</span></label>
-    <label class="row k-gym" data-dow="2" data-s="20:30" data-e="21:45"><input type="checkbox" data-wid="2-20:30" data-group="gym" aria-label="Done: gym Tue 20:30"><span class="when">20:30 – 21:45</span><span class="what"><span class="title">Gym session</span><span class="sub">Evening workout · Finishes before the 00:00 weekday closing</span></span><span class="pill warn">Gym</span></label>
-    <div class="row k-free" data-dow="2" data-s="21:45" data-e="24:00"><span class="nobox"></span><span class="when">21:45 onward</span><span class="what"><span class="title">Dinner and free evening</span></span><span class="pill off">Free / Rest</span></div>
-    <div class="row k-free" data-dow="2" data-only="2026-12-08" data-s="07:30" data-e="15:30"><span class="nobox"></span><span class="when">07:30 – 15:30</span><span class="what"><span class="title">Public holiday · no classes expected</span><span class="sub">Inmaculada Concepción · no make-up announced for Programming or English</span></span><span class="pill off">Holiday</span></div>
-    <label class="row k-study" data-dow="2" data-only="2026-12-08" data-s="15:30" data-e="16:30"><input type="checkbox" data-wid="2-2026-12-08-15:30" data-group="study" aria-label="Done: Programming Foundation Tue 15:30"><span class="when">15:30 – 16:30</span><span class="what"><span class="title">Programming Foundation (CS110) · study</span><span class="sub">1h · same-day lab: rebuild the morning lecture code from scratch</span></span><span class="pill work">Study</span></label>
-    <label class="row k-study" data-dow="2" data-only="2026-12-08" data-s="16:30" data-e="17:30"><input type="checkbox" data-wid="2-2026-12-08-16:30" data-group="study" aria-label="Done: English Composition Tue 16:30"><span class="when">16:30 – 17:30</span><span class="what"><span class="title">English Composition (EN113) · study</span><span class="sub">1h</span></span><span class="pill work">Study</span></label>
-    <div class="row k-free" data-dow="2" data-only="2026-12-08" data-s="17:30" data-e="18:30"><span class="nobox"></span><span class="when">17:30 – 18:30</span><span class="what"><span class="title">1h break between 2h study blocks</span></span><span class="pill off">Free / Rest</span></div>
-    <label class="row k-study" data-dow="2" data-only="2026-12-08" data-s="18:30" data-e="19:30"><input type="checkbox" data-wid="2-2026-12-08-18:30" data-group="study" aria-label="Done: International Business Tue 18:30"><span class="when">18:30 – 19:30</span><span class="what"><span class="title">International Business (GEB1350) · study</span><span class="sub">1h</span></span><span class="pill work">Study</span></label>
-    <label class="row k-study" data-dow="2" data-only="2026-12-08" data-s="19:30" data-e="20:30"><input type="checkbox" data-wid="2-2026-12-08-19:30" data-group="study" aria-label="Done: Spanish Tue 19:30"><span class="when">19:30 – 20:30</span><span class="what"><span class="title">Spanish (SP101) · study</span><span class="sub">1h · completes all 4h of study</span></span><span class="pill work">Study</span></label>
-    <label class="row k-gym" data-dow="2" data-only="2026-12-08" data-s="20:30" data-e="21:45"><input type="checkbox" data-wid="2-2026-12-08-20:30" data-group="gym" aria-label="Done: gym Tue 20:30"><span class="when">20:30 – 21:45</span><span class="what"><span class="title">Gym session</span><span class="sub">Evening workout · Finishes before the 00:00 weekday closing</span></span><span class="pill warn">Gym</span></label>
-    <div class="row k-free" data-dow="2" data-only="2026-12-08" data-s="21:45" data-e="24:00"><span class="nobox"></span><span class="when">21:45 onward</span><span class="what"><span class="title">Dinner and free evening</span></span><span class="pill off">Free / Rest</span></div>
-  </section>
-  <section class="panel wday" data-dow="3">
-    <header><span class="label"><span class="wd" data-dow="3" data-long="1">Wednesday</span></span><span class="tag">No class · 5 h study · gym 19:30</span><span class="today">Today</span></header>
-    <label class="row k-study" data-dow="3" data-s="10:00" data-e="12:00"><input type="checkbox" data-wid="3-10:00" data-group="study" aria-label="Done: International Business Wed 10:00"><span class="when">10:00 – 12:00</span><span class="what"><span class="title">International Business (GEB1350) · study</span><span class="sub">2h block</span></span><span class="pill work">Study</span></label>
-    <div class="row k-free" data-dow="3" data-s="12:00" data-e="12:30"><span class="nobox"></span><span class="when">12:00 – 12:30</span><span class="what"><span class="title">30-min break after the 2h Business block</span></span><span class="pill off">Free / Rest</span></div>
-    <label class="row k-study" data-dow="3" data-s="12:30" data-e="13:30"><input type="checkbox" data-wid="3-12:30" data-group="study" aria-label="Done: Spanish Wed 12:30"><span class="when">12:30 – 13:30</span><span class="what"><span class="title">Spanish (SP101) · study</span><span class="sub">1h</span></span><span class="pill work">Study</span></label>
-    <div class="row k-free" data-dow="3" data-s="13:30" data-e="15:30"><span class="nobox"></span><span class="when">13:30 – 15:30</span><span class="what"><span class="title">Cooking, lunch and midday break (2h)</span></span><span class="pill off">Free / Rest</span></div>
-    <label class="row k-study" data-dow="3" data-s="15:30" data-e="16:30"><input type="checkbox" data-wid="3-15:30" data-group="study" aria-label="Done: Programming Foundation Wed 15:30"><span class="when">15:30 – 16:30</span><span class="what"><span class="title">Programming Foundation (CS110) · study</span><span class="sub">1h · modular programming: break problems into multi-function Python scripts</span></span><span class="pill work">Study</span></label>
-    <label class="row k-study" data-dow="3" data-s="16:30" data-e="17:30"><input type="checkbox" data-wid="3-16:30" data-group="study" aria-label="Done: English Composition Wed 16:30"><span class="when">16:30 – 17:30</span><span class="what"><span class="title">English Composition (EN113) · study</span><span class="sub">1h · completes all 5h of study</span></span><span class="pill work">Study</span></label>
-    <div class="row k-free" data-dow="3" data-s="17:30" data-e="19:30"><span class="nobox"></span><span class="when">17:30 – 19:30</span><span class="what"><span class="title">Afternoon personal / social downtime (2h)</span></span><span class="pill off">Free / Rest</span></div>
-    <label class="row k-gym" data-dow="3" data-s="19:30" data-e="20:45"><input type="checkbox" data-wid="3-19:30" data-group="gym" aria-label="Done: gym Wed 19:30"><span class="when">19:30 – 20:45</span><span class="what"><span class="title">Gym session</span><span class="sub">Evening workout</span></span><span class="pill warn">Gym</span></label>
-    <div class="row k-free" data-dow="3" data-s="20:45" data-e="24:00"><span class="nobox"></span><span class="when">20:45 onward</span><span class="what"><span class="title">Dinner and free evening</span></span><span class="pill off">Free / Rest</span></div>
-  </section>
-  <section class="panel wday" data-dow="4">
-    <header><span class="label"><span class="wd" data-dow="4" data-long="1">Thursday</span></span><span class="tag">No class · 5 h study · gym 19:30</span><span class="today">Today</span></header>
-    <label class="row k-study" data-dow="4" data-s="10:00" data-e="12:00"><input type="checkbox" data-wid="4-10:00" data-group="study" aria-label="Done: International Business Thu 10:00"><span class="when">10:00 – 12:00</span><span class="what"><span class="title">International Business (GEB1350) · study</span><span class="sub">2h block</span></span><span class="pill work">Study</span></label>
-    <div class="row k-free" data-dow="4" data-s="12:00" data-e="12:30"><span class="nobox"></span><span class="when">12:00 – 12:30</span><span class="what"><span class="title">30-min break after the 2h Business block</span></span><span class="pill off">Free / Rest</span></div>
-    <label class="row k-study" data-dow="4" data-s="12:30" data-e="13:30"><input type="checkbox" data-wid="4-12:30" data-group="study" aria-label="Done: Programming Foundation Thu 12:30"><span class="when">12:30 – 13:30</span><span class="what"><span class="title">Programming Foundation (CS110) · study</span><span class="sub">1h · Topic 6 drills: arrays/lists, strings, formatted I/O and file handling</span></span><span class="pill work">Study</span></label>
-    <div class="row k-free" data-dow="4" data-s="13:30" data-e="15:30"><span class="nobox"></span><span class="when">13:30 – 15:30</span><span class="what"><span class="title">Cooking, lunch and midday break (2h)</span></span><span class="pill off">Free / Rest</span></div>
-    <label class="row k-study" data-dow="4" data-s="15:30" data-e="16:30"><input type="checkbox" data-wid="4-15:30" data-group="study" aria-label="Done: Spanish Thu 15:30"><span class="when">15:30 – 16:30</span><span class="what"><span class="title">Spanish (SP101) · study</span><span class="sub">1h</span></span><span class="pill work">Study</span></label>
-    <label class="row k-study" data-dow="4" data-s="16:30" data-e="17:30"><input type="checkbox" data-wid="4-16:30" data-group="study" aria-label="Done: English Composition Thu 16:30"><span class="when">16:30 – 17:30</span><span class="what"><span class="title">English Composition (EN113) · study</span><span class="sub">1h · completes all 5h of study</span></span><span class="pill work">Study</span></label>
-    <div class="row k-free" data-dow="4" data-s="17:30" data-e="19:30"><span class="nobox"></span><span class="when">17:30 – 19:30</span><span class="what"><span class="title">Afternoon personal / social downtime (2h)</span></span><span class="pill off">Free / Rest</span></div>
-    <label class="row k-gym" data-dow="4" data-s="19:30" data-e="20:45"><input type="checkbox" data-wid="4-19:30" data-group="gym" aria-label="Done: gym Thu 19:30"><span class="when">19:30 – 20:45</span><span class="what"><span class="title">Gym session</span><span class="sub">Evening workout</span></span><span class="pill warn">Gym</span></label>
-    <div class="row k-free" data-dow="4" data-s="20:45" data-e="24:00"><span class="nobox"></span><span class="when">20:45 onward</span><span class="what"><span class="title">Dinner and free evening</span></span><span class="pill off">Free / Rest</span></div>
-  </section>
-  <section class="panel wday" data-dow="5">
-    <header><span class="label"><span class="wd" data-dow="5" data-long="1">Friday</span></span><span class="tag">University · 3 h Senior Class · 4 h study · gym 19:30</span><span class="today">Today</span></header>
-    <div class="row k-class" data-dow="5" data-s="09:00" data-e="12:00"><span class="nobox"></span><span class="when">09:00 – 12:00</span><span class="what"><span class="title">Senior Class · class</span><span class="sub">Invited guest session</span></span><span class="pill ok">Class</span></div>
-    <div class="row k-free" data-dow="5" data-s="12:00" data-e="13:00"><span class="nobox"></span><span class="when">12:00 – 13:00</span><span class="what"><span class="title">1h lunch break</span></span><span class="pill off">Free / Rest</span></div>
-    <label class="row k-study" data-dow="5" data-s="13:00" data-e="14:00"><input type="checkbox" data-wid="5-13:00" data-group="study" aria-label="Done: International Business Fri 13:00"><span class="when">13:00 – 14:00</span><span class="what"><span class="title">International Business (GEB1350) · study</span><span class="sub">1h</span></span><span class="pill work">Study</span></label>
-    <label class="row k-study" data-dow="5" data-s="14:00" data-e="15:00"><input type="checkbox" data-wid="5-14:00" data-group="study" aria-label="Done: Spanish Fri 14:00"><span class="when">14:00 – 15:00</span><span class="what"><span class="title">Spanish (SP101) · study</span><span class="sub">1h</span></span><span class="pill work">Study</span></label>
-    <div class="row k-free" data-dow="5" data-s="15:00" data-e="16:00"><span class="nobox"></span><span class="when">15:00 – 16:00</span><span class="what"><span class="title">1h break between 2h study blocks</span></span><span class="pill off">Free / Rest</span></div>
-    <label class="row k-study" data-dow="5" data-s="16:00" data-e="17:00"><input type="checkbox" data-wid="5-16:00" data-group="study" aria-label="Done: Programming Foundation Fri 16:00"><span class="when">16:00 – 17:00</span><span class="what"><span class="title">Programming Foundation (CS110) · study</span><span class="sub">1h · continuous assessments (30% of the grade): quizzes, challenges and discussions</span></span><span class="pill work">Study</span></label>
-    <label class="row k-study" data-dow="5" data-s="17:00" data-e="18:00"><input type="checkbox" data-wid="5-17:00" data-group="study" aria-label="Done: English Composition Fri 17:00"><span class="when">17:00 – 18:00</span><span class="what"><span class="title">English Composition (EN113) · study</span><span class="sub">1h · completes all 4h of study</span></span><span class="pill work">Study</span></label>
-    <div class="row k-free" data-dow="5" data-s="18:00" data-e="19:30"><span class="nobox"></span><span class="when">18:00 – 19:30</span><span class="what"><span class="title">Pre-gym downtime (1.5h)</span></span><span class="pill off">Free / Rest</span></div>
-    <label class="row k-gym" data-dow="5" data-s="19:30" data-e="20:45"><input type="checkbox" data-wid="5-19:30" data-group="gym" aria-label="Done: gym Fri 19:30"><span class="when">19:30 – 20:45</span><span class="what"><span class="title">Gym session</span><span class="sub">Evening workout · Finishes before the 00:00 weekday closing</span></span><span class="pill warn">Gym</span></label>
-    <div class="row k-free" data-dow="5" data-s="20:45" data-e="24:00"><span class="nobox"></span><span class="when">20:45 onward</span><span class="what"><span class="title">Dinner and Friday night weekend kickoff</span></span><span class="pill off">Free / Rest</span></div>
-  </section>
-  <section class="panel wday" data-dow="6">
-    <header><span class="label"><span class="wd" data-dow="6" data-long="1">Saturday</span></span><span class="tag">No class · 5 h study · gym 19:00</span><span class="today">Today</span></header>
-    <label class="row k-study" data-dow="6" data-s="10:00" data-e="12:00"><input type="checkbox" data-wid="6-10:00" data-group="study" aria-label="Done: International Business Sat 10:00"><span class="when">10:00 – 12:00</span><span class="what"><span class="title">International Business (GEB1350) · study</span><span class="sub">2h block</span></span><span class="pill work">Study</span></label>
-    <div class="row k-free" data-dow="6" data-s="12:00" data-e="12:30"><span class="nobox"></span><span class="when">12:00 – 12:30</span><span class="what"><span class="title">30-min break after the 2h Business block</span></span><span class="pill off">Free / Rest</span></div>
-    <label class="row k-study" data-dow="6" data-s="12:30" data-e="13:30"><input type="checkbox" data-wid="6-12:30" data-group="study" aria-label="Done: Spanish Sat 12:30"><span class="when">12:30 – 13:30</span><span class="what"><span class="title">Spanish (SP101) · study</span><span class="sub">1h</span></span><span class="pill work">Study</span></label>
-    <div class="row k-free" data-dow="6" data-s="13:30" data-e="15:30"><span class="nobox"></span><span class="when">13:30 – 15:30</span><span class="what"><span class="title">Lunch and midday recharge (2h)</span></span><span class="pill off">Free / Rest</span></div>
-    <label class="row k-study" data-dow="6" data-s="15:30" data-e="16:30"><input type="checkbox" data-wid="6-15:30" data-group="study" aria-label="Done: Programming Foundation Sat 15:30"><span class="when">15:30 – 16:30</span><span class="what"><span class="title">Programming Foundation (CS110) · study</span><span class="sub">1h · cumulative refresh: operators, if/else branching and loops (Topics 1–3)</span></span><span class="pill work">Study</span></label>
-    <label class="row k-study" data-dow="6" data-s="16:30" data-e="17:30"><input type="checkbox" data-wid="6-16:30" data-group="study" aria-label="Done: English Composition Sat 16:30"><span class="when">16:30 – 17:30</span><span class="what"><span class="title">English Composition (EN113) · study</span><span class="sub">1h · completes all 5h of study</span></span><span class="pill work">Study</span></label>
-    <div class="row k-free" data-dow="6" data-s="17:30" data-e="19:00"><span class="nobox"></span><span class="when">17:30 – 19:00</span><span class="what"><span class="title">Afternoon social / free time (1.5h)</span></span><span class="pill off">Free / Rest</span></div>
-    <label class="row k-gym" data-dow="6" data-s="19:00" data-e="20:15"><input type="checkbox" data-wid="6-19:00" data-group="gym" aria-label="Done: gym Sat 19:00"><span class="when">19:00 – 20:15</span><span class="what"><span class="title">Gym session</span><span class="sub">Evening workout · Finishes 45 min before the 21:00 weekend closing</span></span><span class="pill warn">Gym</span></label>
-    <div class="row k-free" data-dow="6" data-s="20:15" data-e="24:00"><span class="nobox"></span><span class="when">20:15 onward</span><span class="what"><span class="title">Dinner and Saturday night downtime</span></span><span class="pill off">Free / Rest</span></div>
-  </section>
-  <section class="panel wday" data-dow="7">
-    <header><span class="label"><span class="wd" data-dow="7" data-long="1">Sunday</span></span><span class="tag">No class · 5 h study · gym 19:00</span><span class="today">Today</span></header>
-    <label class="row k-study" data-dow="7" data-s="10:00" data-e="12:00"><input type="checkbox" data-wid="7-10:00" data-group="study" aria-label="Done: International Business Sun 10:00"><span class="when">10:00 – 12:00</span><span class="what"><span class="title">International Business (GEB1350) · study</span><span class="sub">2h block</span></span><span class="pill work">Study</span></label>
-    <div class="row k-free" data-dow="7" data-s="12:00" data-e="12:30"><span class="nobox"></span><span class="when">12:00 – 12:30</span><span class="what"><span class="title">30-min break after the 2h Business block</span></span><span class="pill off">Free / Rest</span></div>
-    <label class="row k-study" data-dow="7" data-s="12:30" data-e="13:30"><input type="checkbox" data-wid="7-12:30" data-group="study" aria-label="Done: Programming Foundation Sun 12:30"><span class="when">12:30 – 13:30</span><span class="what"><span class="title">Programming Foundation (CS110) · study</span><span class="sub">1h · 45 min timed coding sprint (no autocomplete or notes, Respondus prep) + 15 min debugging</span></span><span class="pill work">Study</span></label>
-    <div class="row k-free" data-dow="7" data-s="13:30" data-e="15:30"><span class="nobox"></span><span class="when">13:30 – 15:30</span><span class="what"><span class="title">Brunch and midday recharge (2h)</span></span><span class="pill off">Free / Rest</span></div>
-    <label class="row k-study" data-dow="7" data-s="15:30" data-e="16:30"><input type="checkbox" data-wid="7-15:30" data-group="study" aria-label="Done: Spanish Sun 15:30"><span class="when">15:30 – 16:30</span><span class="what"><span class="title">Spanish (SP101) · study</span><span class="sub">1h</span></span><span class="pill work">Study</span></label>
-    <label class="row k-study" data-dow="7" data-s="16:30" data-e="17:30"><input type="checkbox" data-wid="7-16:30" data-group="study" aria-label="Done: English Composition Sun 16:30"><span class="when">16:30 – 17:30</span><span class="what"><span class="title">English Composition (EN113) · study</span><span class="sub">1h · completes all 5h of study</span></span><span class="pill work">Study</span></label>
-    <div class="row k-free" data-dow="7" data-s="17:30" data-e="19:00"><span class="nobox"></span><span class="when">17:30 – 19:00</span><span class="what"><span class="title">Evening downtime (1.5h)</span></span><span class="pill off">Free / Rest</span></div>
-    <label class="row k-gym" data-dow="7" data-s="19:00" data-e="20:15"><input type="checkbox" data-wid="7-19:00" data-group="gym" aria-label="Done: gym Sun 19:00"><span class="when">19:00 – 20:15</span><span class="what"><span class="title">Gym session</span><span class="sub">Evening workout · Finishes 45 min before the 21:00 weekend closing</span></span><span class="pill warn">Gym</span></label>
-    <div class="row k-free" data-dow="7" data-s="20:15" data-e="24:00"><span class="nobox"></span><span class="when">20:15 onward</span><span class="what"><span class="title">Dinner and weekly wind-down before Monday</span></span><span class="pill off">Free / Rest</span></div>
-  </section>
+  <h2 class="group" id="wkhead"></h2>
+  <div id="wdays"></div>
 
   <section class="panel" id="roadmap">
-    <header><span class="label">CS110 roadmap · Point Zero to Mastery</span><span class="tag" id="rmtag">50 days · Thu 3 Dec – Thu 21 Jan · in the daily Programming Foundation block</span></header>
+    <header><span class="label">CS110 roadmap · Point Zero to Mastery</span><span class="tag" id="rmtag"></span></header>
     <div class="rmbar"><i id="rmfill"></i></div>
     <div id="rmnext"></div>
     <details class="rmall"><summary>Show the full roadmap</summary>
-      <div class="row k-study" data-rdate="2026-12-03"><span class="nobox"></span><span class="when">Day 1 · Thu 3 Dec<br>12:30 – 13:30</span><span class="what"><span class="title">Point Zero — SDLC, structured programming basics &amp; first Python execution</span><span class="sub">Topic 1</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2026-12-04"><span class="nobox"></span><span class="when">Day 2 · Fri 4 Dec<br>16:00 – 17:00</span><span class="what"><span class="title">Control flow pillars (Sequence, Selection, Iteration) + Head First Python Ch. 1</span><span class="sub">Topic 1</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2026-12-05"><span class="nobox"></span><span class="when">Day 3 · Sat 5 Dec<br>15:30 – 16:30</span><span class="what"><span class="title">“Algorithms + Data Structures = Programs” — Input/Process/Output decomposition</span><span class="sub">Topic 2</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2026-12-06"><span class="nobox"></span><span class="when">Day 4 · Sun 6 Dec<br>12:30 – 13:30</span><span class="what"><span class="title">Writing step-by-step pseudocode &amp; hand-tracing logic on paper</span><span class="sub">Topic 2</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2026-12-07"><span class="nobox"></span><span class="when">Day 5 · Mon 7 Dec<br>19:30 – 20:30</span><span class="what"><span class="title">Translating paper algorithms into working Python scripts</span><span class="sub">Topic 2</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2026-12-08"><span class="nobox"></span><span class="when">Day 6 · Tue 8 Dec<br>15:30 – 16:30</span><span class="what"><span class="title">Variables, naming conventions, data types (int, float, str, bool) &amp; type casting</span><span class="sub">Topic 3</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2026-12-09"><span class="nobox"></span><span class="when">Day 7 · Wed 9 Dec<br>15:30 – 16:30</span><span class="what"><span class="title">Arithmetic operators (+, -, *, /, //, %, **) &amp; expression precedence</span><span class="sub">Topic 3</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2026-12-10"><span class="nobox"></span><span class="when">Day 8 · Thu 10 Dec<br>12:30 – 13:30</span><span class="what"><span class="title">Relational (==, !=, &lt;, >) &amp; logical (and, or, not) operators + boolean logic</span><span class="sub">Topic 3</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2026-12-11"><span class="nobox"></span><span class="when">Day 9 · Fri 11 Dec<br>16:00 – 17:00</span><span class="what"><span class="title">Conditional branching (if, elif, else) single &amp; multi-way decision drills</span><span class="sub">Topic 3</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2026-12-12"><span class="nobox"></span><span class="when">Day 10 · Sat 12 Dec<br>15:30 – 16:30</span><span class="what"><span class="title">Nested conditionals, input validation &amp; boundary edge cases</span><span class="sub">Topic 3</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2026-12-13"><span class="nobox"></span><span class="when">Day 11 · Sun 13 Dec<br>12:30 – 13:30</span><span class="what"><span class="title">while loops (counter-controlled vs. sentinel-controlled) &amp; loop termination</span><span class="sub">Topic 3</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2026-12-14"><span class="nobox"></span><span class="when">Day 12 · Mon 14 Dec<br>19:30 – 20:30</span><span class="what"><span class="title">for loops &amp; range() — iteration &amp; accumulator patterns</span><span class="sub">Topic 3</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2026-12-15"><span class="nobox"></span><span class="when">Day 13 · Tue 15 Dec<br>15:30 – 16:30</span><span class="what"><span class="title">Loop control (break, continue) &amp; nested loops</span><span class="sub">Topic 3</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2026-12-16"><span class="nobox"></span><span class="when">Day 14 · Wed 16 Dec<br>15:30 – 16:30</span><span class="what"><span class="title">Mini-Project — Algorithm + menu-driven CLI program using conditionals &amp; loops</span><span class="sub">Topics 1–3</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2026-12-17"><span class="nobox"></span><span class="when">Day 15 · Thu 17 Dec<br>12:30 – 13:30</span><span class="what"><span class="title">Midterm Checkpoint — 60m timed coding drill on Outcomes 1–3 (no notes)</span><span class="sub">Topics 1–3</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2026-12-18"><span class="nobox"></span><span class="when">Day 16 · Fri 18 Dec<br>16:00 – 17:00</span><span class="what"><span class="title">Defining &amp; calling functions (def), execution flow &amp; docstrings</span><span class="sub">Topic 5</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2026-12-19"><span class="nobox"></span><span class="when">Day 17 · Sat 19 Dec<br>15:30 – 16:30</span><span class="what"><span class="title">Function parameters, positional/keyword arguments &amp; defaults</span><span class="sub">Topic 5</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2026-12-20"><span class="nobox"></span><span class="when">Day 18 · Sun 20 Dec<br>12:30 – 13:30</span><span class="what"><span class="title">return statements vs. print() — passing data between functions</span><span class="sub">Topic 5</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2026-12-21"><span class="nobox"></span><span class="when">Day 19 · Mon 21 Dec<br>19:30 – 20:30</span><span class="what"><span class="title">Variable scope (local vs. global) &amp; avoiding side effects</span><span class="sub">Topic 5</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2026-12-22"><span class="nobox"></span><span class="when">Day 20 · Tue 22 Dec<br>15:30 – 16:30</span><span class="what"><span class="title">Functional decomposition — splitting a problem into 4–5 helper functions</span><span class="sub">Topic 5</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2026-12-23"><span class="nobox"></span><span class="when">Day 21 · Wed 23 Dec<br>15:30 – 16:30</span><span class="what"><span class="title">Program organization, main() structure &amp; standard modules (math, random)</span><span class="sub">Topic 5</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2026-12-24"><span class="nobox"></span><span class="when">Day 22 · Thu 24 Dec<br>12:30 – 13:30</span><span class="what"><span class="title">Mastery Lab — Refactor Day 14 CLI project into modular functions</span><span class="sub">Topic 5</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2026-12-25"><span class="nobox"></span><span class="when">Day 23 · Fri 25 Dec<br>16:00 – 17:00</span><span class="what"><span class="title">Strings — indexing, slicing, immutability &amp; string methods</span><span class="sub">Topic 6</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2026-12-26"><span class="nobox"></span><span class="when">Day 24 · Sat 26 Dec<br>15:30 – 16:30</span><span class="what"><span class="title">Formatted Input/Output — input(), f-strings, decimal precision &amp; tables</span><span class="sub">Topic 6</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2026-12-27"><span class="nobox"></span><span class="when">Day 25 · Sun 27 Dec<br>12:30 – 13:30</span><span class="what"><span class="title">Lists &amp; Arrays — creation, indexing, slicing &amp; in-place updates</span><span class="sub">Topic 6</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2026-12-28"><span class="nobox"></span><span class="when">Day 26 · Mon 28 Dec<br>19:30 – 20:30</span><span class="what"><span class="title">List methods (append, pop, remove, sort) &amp; search/filter loops</span><span class="sub">Topic 6</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2026-12-29"><span class="nobox"></span><span class="when">Day 27 · Tue 29 Dec<br>15:30 – 16:30</span><span class="what"><span class="title">2D Lists (matrices) &amp; immutable Tuples for structured records</span><span class="sub">Topic 6</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2026-12-30"><span class="nobox"></span><span class="when">Day 28 · Wed 30 Dec<br>15:30 – 16:30</span><span class="what"><span class="title">Dictionaries — key-value lookups, .items() &amp; frequency counting</span><span class="sub">Topic 6</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2026-12-31"><span class="nobox"></span><span class="when">Day 29 · Thu 31 Dec<br>12:30 – 13:30</span><span class="what"><span class="title">Nested structures — lists of dictionaries queried via functions</span><span class="sub">Topic 6</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2027-01-01"><span class="nobox"></span><span class="when">Day 30 · Fri 1 Jan<br>16:00 – 17:00</span><span class="what"><span class="title">File I/O Part 1 — reading files safely with with open(..., "r")</span><span class="sub">Topic 6</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2027-01-02"><span class="nobox"></span><span class="when">Day 31 · Sat 2 Jan<br>15:30 – 16:30</span><span class="what"><span class="title">File I/O Part 2 — writing ("w") &amp; appending ("a") formatted data to files</span><span class="sub">Topic 6</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2027-01-03"><span class="nobox"></span><span class="when">Day 32 · Sun 3 Jan<br>12:30 – 13:30</span><span class="what"><span class="title">Parsing CSV/text files into lists/dicts &amp; computing summary stats</span><span class="sub">Topic 6</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2027-01-04"><span class="nobox"></span><span class="when">Day 33 · Mon 4 Jan<br>19:30 – 20:30</span><span class="what"><span class="title">Capstone Project — File-backed tracker (functions + lists/dicts + File I/O)</span><span class="sub">Topic 6</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2027-01-05"><span class="nobox"></span><span class="when">Day 34 · Tue 5 Jan<br>15:30 – 16:30</span><span class="what"><span class="title">End-to-end computational problems combining all 5 learning outcomes</span><span class="sub">Cumulative</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2027-01-06"><span class="nobox"></span><span class="when">Day 35 · Wed 6 Jan<br>15:30 – 16:30</span><span class="what"><span class="title">End-to-end computational problems combining all 5 learning outcomes</span><span class="sub">Cumulative</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2027-01-07"><span class="nobox"></span><span class="when">Day 36 · Thu 7 Jan<br>12:30 – 13:30</span><span class="what"><span class="title">End-to-end computational problems combining all 5 learning outcomes</span><span class="sub">Cumulative</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2027-01-08"><span class="nobox"></span><span class="when">Day 37 · Fri 8 Jan<br>16:00 – 17:00</span><span class="what"><span class="title">End-to-end computational problems combining all 5 learning outcomes</span><span class="sub">Cumulative</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2027-01-09"><span class="nobox"></span><span class="when">Day 38 · Sat 9 Jan<br>15:30 – 16:30</span><span class="what"><span class="title">End-to-end computational problems combining all 5 learning outcomes</span><span class="sub">Cumulative</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2027-01-10"><span class="nobox"></span><span class="when">Day 39 · Sun 10 Jan<br>12:30 – 13:30</span><span class="what"><span class="title">End-to-end computational problems combining all 5 learning outcomes</span><span class="sub">Cumulative</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2027-01-11"><span class="nobox"></span><span class="when">Day 40 · Mon 11 Jan<br>19:30 – 20:30</span><span class="what"><span class="title">End-to-end computational problems combining all 5 learning outcomes</span><span class="sub">Cumulative</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2027-01-12"><span class="nobox"></span><span class="when">Day 41 · Tue 12 Jan<br>15:30 – 16:30</span><span class="what"><span class="title">45m timed Respondus-style coding sprint (plain editor, no autocomplete) + 15m debugging</span><span class="sub">Final Prep</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2027-01-13"><span class="nobox"></span><span class="when">Day 42 · Wed 13 Jan<br>15:30 – 16:30</span><span class="what"><span class="title">45m timed Respondus-style coding sprint (plain editor, no autocomplete) + 15m debugging</span><span class="sub">Final Prep</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2027-01-14"><span class="nobox"></span><span class="when">Day 43 · Thu 14 Jan<br>12:30 – 13:30</span><span class="what"><span class="title">45m timed Respondus-style coding sprint (plain editor, no autocomplete) + 15m debugging</span><span class="sub">Final Prep</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2027-01-15"><span class="nobox"></span><span class="when">Day 44 · Fri 15 Jan<br>16:00 – 17:00</span><span class="what"><span class="title">45m timed Respondus-style coding sprint (plain editor, no autocomplete) + 15m debugging</span><span class="sub">Final Prep</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2027-01-16"><span class="nobox"></span><span class="when">Day 45 · Sat 16 Jan<br>15:30 – 16:30</span><span class="what"><span class="title">45m timed Respondus-style coding sprint (plain editor, no autocomplete) + 15m debugging</span><span class="sub">Final Prep</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2027-01-17"><span class="nobox"></span><span class="when">Day 46 · Sun 17 Jan<br>12:30 – 13:30</span><span class="what"><span class="title">45m timed Respondus-style coding sprint (plain editor, no autocomplete) + 15m debugging</span><span class="sub">Final Prep</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2027-01-18"><span class="nobox"></span><span class="when">Day 47 · Mon 18 Jan<br>19:30 – 20:30</span><span class="what"><span class="title">45m timed Respondus-style coding sprint (plain editor, no autocomplete) + 15m debugging</span><span class="sub">Final Prep</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2027-01-19"><span class="nobox"></span><span class="when">Day 48 · Tue 19 Jan<br>15:30 – 16:30</span><span class="what"><span class="title">Targeted weak-spot drills + Respondus LockDown Browser webcam/internet check</span><span class="sub">Final Polish</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2027-01-20"><span class="nobox"></span><span class="when">Day 49 · Wed 20 Jan<br>15:30 – 16:30</span><span class="what"><span class="title">Targeted weak-spot drills + Respondus LockDown Browser webcam/internet check</span><span class="sub">Final Polish</span></span><span class="pill work">CS110</span></div>
-      <div class="row k-study" data-rdate="2027-01-21"><span class="nobox"></span><span class="when">Day 50 · Thu 21 Jan<br>12:30 – 13:30</span><span class="what"><span class="title">Targeted weak-spot drills + Respondus LockDown Browser webcam/internet check</span><span class="sub">Final Polish</span></span><span class="pill work">CS110</span></div>
+      <div id="rmall"></div>
     </details>
   </section>
 
   <section class="panel">
     <header><span class="label">What to focus on, period by period</span></header>
-    <div class="row"><span class="nobox"></span><span class="when">Wed 18 Nov –<br>Sun 13 Dec</span><span class="what"><span class="title">Normal weeks · Alphabet project in the Business blocks</span><span class="sub">By Sun 22 Nov: executive summary slides · by Sun 29 Nov: strategy since COVID · by Sun 6 Dec: valuation (comparables, acquisitions, DCF) · Wed 9 – Sat 12 Dec: conclusions and rehearsal with Sofie · Mon 14 Dec: present and upload</span></span><span class="pill work">Project</span></div>
-    <div class="row"><span class="nobox"></span><span class="when">Thu 10 Dec</span><span class="what"><span class="title">Spanish make-up class 12:00 – 15:00, room M001</span><span class="sub">It overlaps that Thursday's 12:30 Programming block · do Programming 17:30 – 18:30 instead, still before the 19:30 gym</span></span><span class="pill work">Make-up</span></div>
-    <div class="row"><span class="nobox"></span><span class="when">Tue 15 Dec –<br>Sun 20 Dec</span><span class="what"><span class="title">Review week</span><span class="sub">Use every block to write a one-page summary per subject before the break</span></span><span class="pill ok">Review</span></div>
-    <div class="row"><span class="nobox"></span><span class="when">Mon 21 Dec –<br>Fri 8 Jan</span><span class="what"><span class="title">Winter break · light plan</span><span class="sub">One 2-hour block a day, five days a week, rotating the four subjects · keep speaking Spanish for the oral final</span></span><span class="pill off">Break</span></div>
-    <div class="row"><span class="nobox"></span><span class="when">Sat 9 Jan –<br>Fri 22 Jan</span><span class="what"><span class="title">Finals revision</span><span class="sub">Back to the full weekly plan · practice tests and past assignments · re-order the blocks around the exam dates once Schiller announces them</span></span><span class="pill warn">Finals</span></div>
+    <div id="focus"></div>
   </section>
 
   <section class="panel">
-    <header><span class="label">Weekly totals</span><span class="tag">32 h of independent study a week</span></header>
-    <div class="totals">
-      <div class="tile"><div class="n">11 hours</div><div class="k">International Business</div><div class="s">2 h Wed, Thu, Sat, Sun · 1 h Mon, Tue, Fri</div></div>
-      <div class="tile"><div class="n">7 hours</div><div class="k">Spanish</div><div class="s">1 hour every day</div></div>
-      <div class="tile"><div class="n">7 hours</div><div class="k">Programming Foundation</div><div class="s">1 hour every day</div></div>
-      <div class="tile"><div class="n">7 hours</div><div class="k">English Composition</div><div class="s">1 hour every day</div></div>
-      <div class="tile"><div class="n">15 hours</div><div class="k">University classes</div><div class="s">Mon 6 h · Tue 6 h · Fri 3 h</div></div>
-      <div class="tile"><div class="n">7 sessions</div><div class="k">Gym</div><div class="s">Every day, after all study</div></div>
-    </div>
+    <header><span class="label">Weekly totals</span><span class="tag" id="totalstag"></span></header>
+    <div class="totals" id="totals"></div>
   </section>
 
   </div>
 
   <section class="panel">
-    <header><span class="label">Weekly timetable</span><span class="tag">Fall 2026 · classes on Monday, Tuesday and Friday</span></header>
-    <div class="grid">
-      <div class="tile"><div class="s">Monday · 12:00 – 15:00</div><div class="k">International Business · GEB1350</div><div class="s">Introduction to International Business · Jose Velasco</div></div>
-      <div class="tile"><div class="s">Monday · 15:00 – 18:00</div><div class="k">Spanish · SP101</div><div class="s">Elementary Spanish I · Belén Hereza</div></div>
-      <div class="tile"><div class="s">Tuesday · 09:00 – 12:00</div><div class="k">Programming Foundations · CS110</div><div class="s">Computer Science</div></div>
-      <div class="tile"><div class="s">Tuesday · 12:00 – 15:00</div><div class="k">English Composition · EN113</div><div class="s">Peter Bonney</div></div>
-      <div class="tile"><div class="s">Friday · 09:00 – 12:00</div><div class="k">Senior Class</div><div class="s">Invited guest session · from Fri 27 Nov</div></div>
-    </div>
+    <header><span class="label">Weekly timetable</span><span class="tag" id="ttag"></span></header>
+    <div class="grid" id="timetable"></div>
   </section>
 
   <section class="panel">
-    <header><span class="label">Classes until the end of the semester</span><span class="tag">Rooms are shown where the teacher announced one</span></header>
-    <div class="row k-class" data-start="2026-11-23 12:00" data-end="2026-11-23 15:00"><span class="nobox"></span><span class="when">Mon 23 Nov<br>12:00 – 15:00</span><span class="what"><span class="title">International Business · GEB1350</span><span class="sub">Jose Velasco</span></span><span class="pill ok">Class</span></div>
-    <div class="row k-class" data-start="2026-11-23 15:00" data-end="2026-11-23 18:00"><span class="nobox"></span><span class="when">Mon 23 Nov<br>15:00 – 18:00</span><span class="what"><span class="title">Spanish · SP101</span><span class="sub">Belén Hereza</span></span><span class="pill ok">Class</span></div>
-    <div class="row k-class" data-start="2026-11-24 09:00" data-end="2026-11-24 12:00"><span class="nobox"></span><span class="when">Tue 24 Nov<br>09:00 – 12:00</span><span class="what"><span class="title">Programming Foundations · CS110</span><span class="sub">Computer Science</span></span><span class="pill ok">Class</span></div>
-    <div class="row k-class" data-start="2026-11-24 12:00" data-end="2026-11-24 15:00"><span class="nobox"></span><span class="when">Tue 24 Nov<br>12:00 – 15:00</span><span class="what"><span class="title">English Composition · EN113</span><span class="sub">Peter Bonney</span></span><span class="pill ok">Class</span></div>
-    <div class="row k-class" data-start="2026-11-30 12:00" data-end="2026-11-30 15:00"><span class="nobox"></span><span class="when">Mon 30 Nov<br>12:00 – 15:00</span><span class="what"><span class="title">International Business · GEB1350</span><span class="sub">Project presentations, day 1 (Ali presents on 14 Dec) · the teacher extended this day to 12:00 – 16:00</span></span><span class="pill ok">Class</span></div>
-    <div class="row k-class" data-start="2026-11-30 15:00" data-end="2026-11-30 18:00"><span class="nobox"></span><span class="when">Mon 30 Nov<br>15:00 – 18:00</span><span class="what"><span class="title">Spanish · SP101</span><span class="sub">Belén Hereza</span></span><span class="pill ok">Class</span></div>
-    <div class="row k-class" data-start="2026-12-01 09:00" data-end="2026-12-01 12:00"><span class="nobox"></span><span class="when">Tue 1 Dec<br>09:00 – 12:00</span><span class="what"><span class="title">Programming Foundations · CS110</span><span class="sub">Computer Science</span></span><span class="pill ok">Class</span></div>
-    <div class="row k-class" data-start="2026-12-01 12:00" data-end="2026-12-01 15:00"><span class="nobox"></span><span class="when">Tue 1 Dec<br>12:00 – 15:00</span><span class="what"><span class="title">English Composition · EN113</span><span class="sub">Peter Bonney</span></span><span class="pill ok">Class</span></div>
-    <div class="row k-free" data-start="2026-12-07 00:00" data-end="2026-12-07 23:59"><span class="nobox"></span><span class="when">Mon 7 Dec</span><span class="what"><span class="title">No classes · holiday</span><span class="sub">Spanish is made up on Thu 10 Dec · no International Business make-up announced yet</span></span><span class="pill off">Holiday</span></div>
-    <div class="row k-free" data-start="2026-12-08 00:00" data-end="2026-12-08 23:59"><span class="nobox"></span><span class="when">Tue 8 Dec</span><span class="what"><span class="title">No classes expected · public holiday</span><span class="sub">Inmaculada Concepción · no make-up announced for English or Computer Science</span></span><span class="pill off">Holiday</span></div>
-    <div class="row k-class" data-start="2026-12-10 12:00" data-end="2026-12-10 15:00"><span class="nobox"></span><span class="when">Thu 10 Dec<br>12:00 – 15:00</span><span class="what"><span class="title">Spanish · SP101 · make-up class</span><span class="sub">Room <b>M001</b> · replaces Mon 7 Dec · moved from Wed 9 Dec · Belén Hereza</span></span><span class="pill work">Make-up</span></div>
-    <div class="row k-class" data-start="2026-12-14 12:00" data-end="2026-12-14 15:00"><span class="nobox"></span><span class="when">Mon 14 Dec<br>12:00 – 15:00</span><span class="what"><span class="title">International Business · GEB1350 · project presentation</span><span class="sub"><b>Ali + Sofie Z. present Alphabet</b> · upload the project to Blackboard today · Jose Velasco</span></span><span class="pill warn">Presentation</span></div>
-    <div class="row k-class" data-start="2026-12-14 15:00" data-end="2026-12-14 18:00"><span class="nobox"></span><span class="when">Mon 14 Dec<br>15:00 – 18:00</span><span class="what"><span class="title">Spanish · SP101</span><span class="sub">Belén Hereza</span></span><span class="pill ok">Class</span></div>
-    <div class="row k-class" data-start="2026-12-15 09:00" data-end="2026-12-15 12:00"><span class="nobox"></span><span class="when">Tue 15 Dec<br>09:00 – 12:00</span><span class="what"><span class="title">Programming Foundations · CS110</span><span class="sub">Computer Science</span></span><span class="pill ok">Class</span></div>
-    <div class="row k-class" data-start="2026-12-15 12:00" data-end="2026-12-15 15:00"><span class="nobox"></span><span class="when">Tue 15 Dec<br>12:00 – 15:00</span><span class="what"><span class="title">English Composition · EN113</span><span class="sub">Peter Bonney</span></span><span class="pill ok">Class</span></div>
-    <div class="row k-free" data-start="2026-12-21 00:00" data-end="2027-01-08 23:59"><span class="nobox"></span><span class="when">Mon 21 Dec –<br>Fri 8 Jan</span><span class="what"><span class="title">Winter break</span><span class="sub">No classes · Schiller academic calendar</span></span><span class="pill off">Break</span></div>
-    <div class="row k-class" data-start="2027-01-11 12:00" data-end="2027-01-11 15:00"><span class="nobox"></span><span class="when">Mon 11 Jan<br>12:00 – 15:00</span><span class="what"><span class="title">International Business · GEB1350</span><span class="sub">Expected weekly class · final exam dates not announced yet</span></span><span class="pill off">Expected</span></div>
-    <div class="row k-class" data-start="2027-01-11 15:00" data-end="2027-01-11 18:00"><span class="nobox"></span><span class="when">Mon 11 Jan<br>15:00 – 18:00</span><span class="what"><span class="title">Spanish · SP101</span><span class="sub">Expected weekly class · final exam dates not announced yet</span></span><span class="pill off">Expected</span></div>
-    <div class="row k-class" data-start="2027-01-12 09:00" data-end="2027-01-12 12:00"><span class="nobox"></span><span class="when">Tue 12 Jan<br>09:00 – 12:00</span><span class="what"><span class="title">Programming Foundations · CS110</span><span class="sub">Expected weekly class · final exam dates not announced yet</span></span><span class="pill off">Expected</span></div>
-    <div class="row k-class" data-start="2027-01-12 12:00" data-end="2027-01-12 15:00"><span class="nobox"></span><span class="when">Tue 12 Jan<br>12:00 – 15:00</span><span class="what"><span class="title">English Composition · EN113</span><span class="sub">Expected weekly class · final exam dates not announced yet</span></span><span class="pill off">Expected</span></div>
-    <div class="row k-class" data-start="2027-01-18 12:00" data-end="2027-01-18 15:00"><span class="nobox"></span><span class="when">Mon 18 Jan<br>12:00 – 15:00</span><span class="what"><span class="title">International Business · GEB1350</span><span class="sub">Expected weekly class · final exam dates not announced yet</span></span><span class="pill off">Expected</span></div>
-    <div class="row k-class" data-start="2027-01-18 15:00" data-end="2027-01-18 18:00"><span class="nobox"></span><span class="when">Mon 18 Jan<br>15:00 – 18:00</span><span class="what"><span class="title">Spanish · SP101</span><span class="sub">Expected weekly class · final exam dates not announced yet</span></span><span class="pill off">Expected</span></div>
-    <div class="row k-class" data-start="2027-01-19 09:00" data-end="2027-01-19 12:00"><span class="nobox"></span><span class="when">Tue 19 Jan<br>09:00 – 12:00</span><span class="what"><span class="title">Programming Foundations · CS110</span><span class="sub">Expected weekly class · final exam dates not announced yet</span></span><span class="pill off">Expected</span></div>
-    <div class="row k-class" data-start="2027-01-19 12:00" data-end="2027-01-19 15:00"><span class="nobox"></span><span class="when">Tue 19 Jan<br>12:00 – 15:00</span><span class="what"><span class="title">English Composition · EN113</span><span class="sub">Expected weekly class · final exam dates not announced yet</span></span><span class="pill off">Expected</span></div>
-    <div class="row k-free" data-start="2027-01-22 00:00" data-end="2027-01-22 23:59"><span class="nobox"></span><span class="when">Fri 22 Jan</span><span class="what"><span class="title">End of the fall semester</span><span class="sub">Schiller academic calendar · Spring 2027 starts Mon 1 Feb</span></span><span class="pill off">End</span></div>
+    <header><span class="label">Classes until the end of the semester</span><span class="tag" id="ctag"></span></header>
+    <div id="classes"></div>
   </section>
 
   <details class="archive" id="archive" hidden>
@@ -405,10 +207,11 @@
   </details>
 
   <div class="status">
-    <span class="right" style="margin-left:0;width:100%;justify-content:space-between"><span id="updated">Checked against email twice a day. Last update: Mon 7 Dec 18:43 · Spain.</span><button class="link" type="button" id="clear">Clear ticks</button></span>
+    <span class="right" style="margin-left:0;width:100%;justify-content:space-between"><span id="updated"></span><button class="link" type="button" id="clear">Clear ticks</button></span>
   </div>
 </div>
 <script>
+  // ---------- Theme switcher (runs even if the data fails to load) ----------
   var THEMES = [['auto','Auto: follows your device light/dark setting'],['graphite','Graphite','#111317','#0077C3'],['navy','LiberNT navy','#08122B','#0077C3'],['teal','Midnight teal','#0B1416','#14B8A6'],['light','Windows light','#F3F4F6','#0067C0']];
   var box = document.getElementById('swatches');
   THEMES.forEach(function (t) {
@@ -426,177 +229,241 @@
   setTheme(window.__theme);
   matchMedia('(prefers-color-scheme: light)').addEventListener('change', function () { if (window.__theme === 'auto') __apply('auto'); });
 
-  var boxes = Array.prototype.slice.call(document.querySelectorAll('input[data-id]'));
-  var done = {};
-  try { done = JSON.parse(localStorage.getItem('study-done') || '{}') || {}; } catch (e) {}
-  var WSTART = '2026-11-16', WEND = '2027-01-22';
-  function weekKey() { var d = new Date(spain({ year: 'numeric', month: '2-digit', day: '2-digit' }, 'en-CA') + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); }
-  var wboxes = Array.prototype.slice.call(document.querySelectorAll('input[data-wid]')), wk = null;
-  function loadWeek() {
-    var k = weekKey(); if (k === wk) return; wk = k;
-    wboxes.forEach(function (b) { b.checked = !!done['w' + b.dataset.wid + '@' + wk]; });
-  }
-  function summary() {
-    var today = spain({ year: 'numeric', month: '2-digit', day: '2-digit' }, 'en-CA');
-    if (today >= WSTART) {
-      var w = { study: [0, 0], gym: [0, 0] };
-      wboxes.forEach(function (b) { if (b.closest('.row').hidden) return; w[b.dataset.group][1]++; if (b.checked) w[b.dataset.group][0]++; });
-      document.getElementById('summary').textContent = 'This week: Study ' + w.study[0] + '/' + w.study[1] + ' · Gym ' + w.gym[0] + '/' + w.gym[1];
-      return;
-    }
-    var c = { study: [0, 0], gym: [0, 0] };
-    boxes.forEach(function (b) { c[b.dataset.group][1]++; if (b.checked) c[b.dataset.group][0]++; });
-    document.getElementById('summary').textContent = 'Study ' + c.study[0] + '/' + c.study[1] + ' · Gym ' + c.gym[0] + '/' + c.gym[1];
-  }
-  function save() { try { localStorage.setItem('study-done', JSON.stringify(done)); } catch (e) {} summary(); }
-  boxes.forEach(function (b) {
-    b.checked = !!done[b.dataset.id];
-    b.addEventListener('change', function () { if (b.checked) done[b.dataset.id] = 1; else delete done[b.dataset.id]; save(); });
-  });
-  wboxes.forEach(function (b) {
-    b.addEventListener('change', function () { var k = 'w' + b.dataset.wid + '@' + wk; if (b.checked) done[k] = 1; else delete done[k]; save(); });
-  });
-  document.getElementById('clear').onclick = function () { done = {}; boxes.forEach(function (b) { b.checked = false; }); wboxes.forEach(function (b) { b.checked = false; }); save(); };
-
+  // ---------- Helpers ----------
+  var DAYNAMES = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  var PILL = { class: ['ok', 'Class'], free: ['off', 'Free / Rest'], study: ['work', 'Study'], gym: ['warn', 'Gym'] };
   function spain(o, loc) { return new Intl.DateTimeFormat(loc || 'en-GB', Object.assign({ timeZone: 'Europe/Madrid' }, o)).format(new Date()); }
-  function tick() {
-    document.getElementById('clock').textContent = spain({ hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
-    document.getElementById('clockdate').textContent = spain({ weekday: 'short', day: 'numeric', month: 'short' }) + ' · Spain';
+  function fmtDay(d) { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).replace(',', ''); }
+  function pillHtml(p, extra) { return '<span class="pill ' + p[0] + '"' + (extra || '') + '>' + p[1] + '</span>'; }
+  function plainRow(when, title, sub, pill, extra) {
+    return '<div class="row"><span class="nobox"></span><span class="when">' + when + '</span><span class="what"><span class="title">' + title + '</span>' + (sub ? '<span class="sub">' + sub + '</span>' : '') + '</span>' + pillHtml(pill, extra) + '</div>';
   }
-  // Weekly plan: show this week's date next to each day (from the first week, Mon 23 Nov)
-  function weekDates() {
-    var mon = weekKey(); if (mon < '2026-11-23') mon = '2026-11-23';
-    if (weekDates.k === mon) return; weekDates.k = mon;
-    document.querySelectorAll('.wd[data-dow]').forEach(function (el) {
-      var d = new Date(mon + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + +el.dataset.dow - 1);
-      el.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: el.dataset.long ? 'long' : 'short', day: 'numeric', month: el.dataset.long ? 'long' : 'short' }).format(d).replace(',', '');
-      var sec = el.closest('.wday'); if (sec) sec.dataset.day = d.toISOString().slice(0, 10);
-    });
-  }
-  // One-day overrides: rows with data-only="YYYY-MM-DD" replace that weekday's usual rows on that date only
-  function overrides() {
-    document.querySelectorAll('.wday').forEach(function (sec) {
-      var day = sec.dataset.day, has = !!sec.querySelector('.row[data-only="' + day + '"]');
-      sec.querySelectorAll('.row').forEach(function (r) { r.hidden = r.dataset.only ? r.dataset.only !== day : has; });
-      var tg = sec.querySelector('header .tag'); if (!tg) return;
-      if (!tg.dataset.base) tg.dataset.base = tg.textContent;
-      tg.textContent = sec.dataset.odate === day && sec.dataset.otag ? sec.dataset.otag : tg.dataset.base;
-    });
-  }
-  // CS110 roadmap: each date's Programming Foundation block shows that day's topic
-  var RM = {};
-  document.querySelectorAll('.row[data-rdate]').forEach(function (r, i) { RM[r.dataset.rdate] = { n: i + 1, t: r.querySelector('.title').textContent, k: r.querySelector('.sub').textContent, r: r }; });
-  function roadmap(today) {
-    var key = today + '|' + (weekDates.k || ''); if (roadmap.k === key) return; roadmap.k = key;
-    document.querySelectorAll('.wday').forEach(function (sec) {
-      sec.querySelectorAll('.row').forEach(function (r) {
-        var ti = r.querySelector('.title'); if (!ti || ti.textContent.indexOf('Programming Foundation (CS110)') !== 0) return;
-        var sb = r.querySelector('.sub'); if (!sb) return;
-        if (sb.dataset.base === undefined) sb.dataset.base = sb.textContent;
-        var e = RM[r.dataset.only || sec.dataset.day];
-        sb.textContent = e ? 'Roadmap Day ' + e.n + ' · ' + e.k + ': ' + e.t : sb.dataset.base;
-      });
-    });
-    var all = Object.keys(RM).sort(), done = 0, box = document.getElementById('rmnext'); box.textContent = '';
-    all.forEach(function (d) { var r = RM[d].r; r.classList.toggle('past', d < today); r.classList.toggle('today', d === today); if (d < today) done++; });
-    document.getElementById('rmfill').style.width = Math.round(100 * Math.min(done + (RM[today] ? 1 : 0), all.length) / all.length) + '%';
-    var e = RM[today], tag = document.getElementById('rmtag');
-    if (e) tag.textContent = 'Day ' + e.n + ' of ' + all.length + ' today · Thu 3 Dec – Thu 21 Jan';
-    else if (today > all[all.length - 1]) tag.textContent = 'All ' + all.length + ' days done';
-    all.filter(function (d) { return d >= today; }).slice(0, 7).forEach(function (d) { var c = RM[d].r.cloneNode(true); c.removeAttribute('data-rdate'); c.classList.remove('today', 'past'); if (d === today) c.classList.add('now'); box.appendChild(c); });
-  }
-  function mark() {
-    var today = spain({ year: 'numeric', month: '2-digit', day: '2-digit' }, 'en-CA');
-    var now = today + ' ' + spain({ hour: '2-digit', minute: '2-digit', hour12: false });
-    var cur = null, nxt = null;
-    document.querySelectorAll('.row[data-start]').forEach(function (r) {
-      var s = r.dataset.start, e = r.dataset.end, on = s <= now && now < e;
-      r.classList.toggle('past', e <= now); r.classList.toggle('now', on);
-      if (on) cur = r; else if (!nxt && s > now) nxt = r;
-    });
-    weekDates(); overrides(); roadmap(today); loadWeek(); summary();
-    var ch = document.getElementById('cheer'); if (ch) ch.hidden = today > ch.dataset.until;
-    var dow = (new Date(today + 'T12:00:00Z').getUTCDay() + 6) % 7 + 1, hm = now.slice(11), inRange = today >= '2026-11-23' && today <= WEND;
-    document.querySelectorAll('.row[data-dow]').forEach(function (r) { r.classList.toggle('now', inRange && +r.dataset.dow === dow && r.dataset.s <= hm && hm < r.dataset.e); });
-    document.querySelectorAll('.day, .wday').forEach(function (d) { d.classList.toggle('is-today', d.dataset.day === today); });
-    // Weekly plan: days of this week that are over leave the plan (they are kept, hour by hour, in the Archive below)
-    document.querySelectorAll('.wday').forEach(function (d) { d.hidden = !!d.dataset.day && d.dataset.day < today; });
-    document.querySelectorAll('[data-countdown]').forEach(function (el) {
-      var n = Math.round((Date.parse(el.dataset.countdown) - Date.parse(today)) / 864e5);
-      if (n < 0 && !el.dataset.after) { el.className = 'pill off'; }
-      el.textContent = n > 1 ? 'In ' + n + ' days' : n === 1 ? 'Tomorrow' : n === 0 ? 'Today' : (el.dataset.after || 'Done');
-    });
-    function nm(r) { return r.querySelector('.title').textContent; }
-    function fmtDay(d) { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }); }
+  var A = []; // vacation ranges (no study, no classes)
+  function awayFor(ds) { return A.filter(function (a) { return ds >= a.from && ds <= a.to; })[0]; }
+  var OV = {}; // one-day overrides of the weekly plan: OV[dow][date] = { tag }
 
-    // ---- Archive: finished items move to the bottom so the plan stays clean
-    var list = document.getElementById('archlist');
-    function archive(r, key) {
-      if (r.parentNode === list) return;
-      var w = r.querySelector('.when');
-      if (r.closest('.day') && w) w.innerHTML = fmtDay(r.dataset.start.slice(0, 10)) + '<br>' + w.innerHTML;
-      r.dataset.key = key; list.appendChild(r);
-    }
-    document.querySelectorAll('.row[data-start]').forEach(function (r) { if (r.dataset.end.slice(0, 10) < today) archive(r, r.dataset.start); }); // whole day over -> archive
-    document.querySelectorAll('.row[data-archive-after]').forEach(function (r) { if (r.dataset.archiveAfter < today) archive(r, r.dataset.archiveAfter + ' 00:00'); });
-    document.querySelectorAll('.row [data-countdown]').forEach(function (el) {
-      var r = el.closest('.row'); if (!r.dataset.archiveAfter && el.dataset.countdown < today) archive(r, el.dataset.countdown + ' 00:00');
-    });
-    // Every finished day of the weekly plan goes to the Archive with its hourly schedule and the ticks Ali made
-    for (var d = new Date('2026-11-23T12:00:00Z'); ; d.setUTCDate(d.getUTCDate() + 1)) {
-      var ds = d.toISOString().slice(0, 10); if (ds >= today || ds > WEND) break;
-      if (list.querySelector('.archday[data-date="' + ds + '"]')) continue;
-      var wdow = (d.getUTCDay() + 6) % 7 + 1, src = document.querySelector('.wday[data-dow="' + wdow + '"]'); if (!src) continue;
-      var mk = new Date(d); mk.setUTCDate(mk.getUTCDate() - (wdow - 1)); mk = mk.toISOString().slice(0, 10);
-      var det = document.createElement('details'); det.className = 'panel archday'; det.dataset.date = ds; det.dataset.key = ds + ' 99:99';
-      var sm = document.createElement('summary'), lb = document.createElement('span'), tg = document.createElement('span');
-      lb.className = 'label'; lb.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' }).format(d).replace(',', '');
-      tg.className = 'tag'; var hasO = !!src.querySelector('.row[data-only="' + ds + '"]'), htg = src.querySelector('header .tag');
-      tg.textContent = src.dataset.odate === ds && src.dataset.otag ? src.dataset.otag : htg ? (htg.dataset.base || htg.textContent) : '';
-      var hb = 0, hd = 0;
-      sm.appendChild(lb); sm.appendChild(tg); det.appendChild(sm);
-      src.querySelectorAll('.row').forEach(function (r) {
-        if (r.dataset.only ? r.dataset.only !== ds : hasO) return;
-        var c = r.cloneNode(true); c.removeAttribute('data-dow'); c.removeAttribute('data-only'); c.hidden = false; c.classList.remove('now');
-        var i = c.querySelector('input'); if (i) { hb++; i.checked = !!done['w' + i.dataset.wid + '@' + mk]; if (i.checked) hd++; i.removeAttribute('data-wid'); i.disabled = true; }
-        det.appendChild(c);
-      });
-      if (hb) tg.textContent += ' · ' + hd + '/' + hb + ' ticked';
-      list.appendChild(det);
-    }
-    Array.prototype.slice.call(list.children).sort(function (x, y) { return x.dataset.key < y.dataset.key ? 1 : -1; }).forEach(function (r) { list.appendChild(r); });
-    document.getElementById('archive').hidden = !list.children.length;
-    document.getElementById('archcount').textContent = list.children.length + (list.children.length === 1 ? ' item' : ' items');
-
-    // ---- What is on now / next (dated rows and the weekly plan)
-    var live = Array.prototype.slice.call(document.querySelectorAll('.row[data-start]')).filter(function (r) { return r.parentNode !== list && r.dataset.start.slice(11) !== '00:00'; })
-      .map(function (r) { return { r: r, s: r.dataset.start, e: r.dataset.end }; });
-    if (inRange) document.querySelectorAll('.row[data-dow="' + dow + '"]').forEach(function (r) { if (!r.hidden) live.push({ r: r, s: today + ' ' + r.dataset.s, e: today + ' ' + r.dataset.e }); });
-    live.sort(function (x, y) { return x.s < y.s ? -1 : x.s > y.s ? 1 : 0; });
-    var c = live.filter(function (x) { return x.s <= now && now < x.e; })[0], n = live.filter(function (x) { return x.s > now; })[0];
-    function tm(t) { var h = t.slice(11); return h === '23:59' || h === '24:00' ? 'bedtime' : h; }
-    var parts = [];
-    if (c) parts.push('Now: ' + nm(c.r) + (tm(c.e) === 'bedtime' ? '' : ' until ' + tm(c.e)));
-    if (n) parts.push('Next: ' + nm(n.r) + ' at ' + (n.s.slice(0, 10) === today ? '' : fmtDay(n.s.slice(0, 10)) + ' ') + n.s.slice(11));
-    var todo = live.filter(function (x) { var i = x.r.querySelector('input[type=checkbox]'); return i && !i.checked && x.s.slice(0, 10) === today && x.e > now; }).map(function (x) { return nm(x.r); });
-    if (todo.length) parts.push('Still to do today: ' + todo.join(' + '));
-    else if (live.some(function (x) { return x.s.slice(0, 10) === today && x.r.querySelector('input[type=checkbox]'); })) parts.push('All of today\'s blocks are done. Well done, Ali');
-    document.querySelectorAll('.row .pill.warn[data-countdown]').forEach(function (el) {
-      var r = el.closest('.row'); if (r.parentNode === list) return;
-      parts.push(nm(r).split(' · ')[0] + ': ' + el.textContent.toLowerCase() + ' (' + fmtDay(el.dataset.countdown) + ')');
-    });
-    if (!parts.length) parts.push('Plan finished');
-    var tk = document.getElementById('ticker'), txt = parts.join(' | ');
-    if (tk.dataset.txt !== txt) {
-      tk.dataset.txt = txt; tk.textContent = '';
-      parts.forEach(function (p) { var sp = document.createElement('span'); sp.textContent = p; tk.appendChild(sp); });
-      var dur = Math.max(25, Math.round(txt.length * 0.17)), cw = tk.parentNode.clientWidth, tw = tk.scrollWidth - cw;
-      tk.style.animationDuration = dur + 's';
-      tk.style.animationDelay = (cw > 0 && tw > 0 ? -(dur * 0.92 * cw / (cw + tw)) : 0) + 's';
-    }
+  // ---------- Render everything from schedule.json ----------
+  function weeklyRow(dow, a, only) {
+    var k = a[0], s = a[1], e = a[2], title = a[3], sub = a[4] || '', pill = a[5] || PILL[k];
+    var isBox = k === 'study' || k === 'gym', t = isBox ? 'label' : 'div';
+    var wid = dow + '-' + (only ? only + '-' : '') + s;
+    var aria = (k === 'gym' ? 'gym' : title.split(' (')[0]) + ' ' + DAYNAMES[dow - 1].slice(0, 3) + ' ' + s;
+    return '<' + t + ' class="row k-' + k + '" data-dow="' + dow + '"' + (only ? ' data-only="' + only + '"' : '') + ' data-s="' + s + '" data-e="' + e + '">' +
+      (isBox ? '<input type="checkbox" data-wid="' + wid + '" data-group="' + k + '" aria-label="Done: ' + aria + '">' : '<span class="nobox"></span>') +
+      '<span class="when">' + (e === '24:00' ? s + ' onward' : s + ' – ' + e) + '</span>' +
+      '<span class="what"><span class="title">' + title + '</span>' + (sub ? '<span class="sub">' + sub + '</span>' : '') + '</span>' + pillHtml(pill) + '</' + t + '>';
   }
-  document.addEventListener('change', function (e) { if (e.target.matches('input[type=checkbox]')) mark(); });
-  tick(); mark(); setInterval(tick, 1000); setInterval(mark, 30000);
+  function render(D) {
+    var m = D.meta || {}; A = D.away || [];
+    if (m.subtitle) document.getElementById('subtitle').textContent = m.subtitle;
+    document.getElementById('exams').innerHTML = D.exams.map(function (x) {
+      return plainRow(x.when, x.title, x.sub, x.pill, x.countdown ? ' data-countdown="' + x.countdown + '"' : '');
+    }).join('');
+    document.getElementById('wkhead').innerHTML = D.weekly.heading + ' <span>' + D.weekly.sub + '</span>';
+    document.getElementById('wdays').innerHTML = D.weekly.days.map(function (d, i) {
+      var dow = i + 1, h = '<section class="panel wday" data-dow="' + dow + '"><header><span class="label"><span class="wd" data-dow="' + dow + '" data-long="1">' + DAYNAMES[i] + '</span></span><span class="tag">' + d.tag + '</span><span class="today">Today</span></header>';
+      d.rows.forEach(function (r) { h += weeklyRow(dow, r, null); });
+      (d.overrides || []).forEach(function (o) {
+        OV[dow] = OV[dow] || {}; OV[dow][o.date] = { tag: o.tag };
+        o.rows.forEach(function (r) { h += weeklyRow(dow, r, o.date); });
+      });
+      A.slice(0, 1).forEach(function (a) { h += '<div class="row k-free" data-dow="' + dow + '" data-away="1" data-s="00:00" data-e="24:00" hidden><span class="nobox"></span><span class="when">All day</span><span class="what"><span class="title">' + a.title + '</span><span class="sub">' + a.sub + '</span></span><span class="pill off">Away</span></div>'; });
+      return h + '</section>';
+    }).join('');
+    var rt = D.roadmap.times;
+    document.getElementById('rmtag').textContent = D.roadmap.tag;
+    document.getElementById('rmall').innerHTML = D.roadmap.days.map(function (a, i) {
+      var dow = (new Date(a[0] + 'T12:00:00Z').getUTCDay() + 6) % 7 + 1;
+      return '<div class="row k-study" data-rdate="' + a[0] + '"><span class="nobox"></span><span class="when">Day ' + (i + 1) + ' · ' + fmtDay(a[0]) + '<br>' + (a[3] || rt[dow]) + '</span><span class="what"><span class="title">' + a[1] + '</span><span class="sub">' + a[2] + '</span></span><span class="pill work">CS110</span></div>';
+    }).join('');
+    document.getElementById('focus').innerHTML = D.focus.map(function (x) { return plainRow(x.when, x.title, x.sub, x.pill); }).join('');
+    document.getElementById('totalstag').textContent = D.totalsTag;
+    document.getElementById('totals').innerHTML = D.totals.map(function (t) { return '<div class="tile"><div class="n">' + t[0] + '</div><div class="k">' + t[1] + '</div><div class="s">' + t[2] + '</div></div>'; }).join('');
+    document.getElementById('ttag').textContent = D.timetableTag;
+    document.getElementById('timetable').innerHTML = D.timetable.map(function (t) { return '<div class="tile"><div class="s">' + t[0] + '</div><div class="k">' + t[1] + '</div><div class="s">' + t[2] + '</div></div>'; }).join('');
+    document.getElementById('ctag').textContent = D.classesTag;
+    document.getElementById('classes').innerHTML = D.classes.map(function (c) {
+      var k = c[4] || 'class', pill = c[5] || PILL.class, day = c[0].slice(0, 10);
+      var when = c[6] || fmtDay(day) + '<br>' + c[0].slice(11) + ' – ' + c[1].slice(11);
+      return '<div class="row k-' + k + '" data-start="' + c[0] + '" data-end="' + c[1] + '"><span class="nobox"></span><span class="when">' + when + '</span><span class="what"><span class="title">' + c[2] + '</span><span class="sub">' + c[3] + '</span></span>' + pillHtml(pill) + '</div>';
+    }).join('');
+    var u = m.updatedAt ? new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(m.updatedAt)).replace(',', '') : '';
+    document.getElementById('updated').textContent = (m.checkNote || '') + (u ? ' Last update: ' + u + ' · Spain.' : '');
+  }
+
+  // ---------- Live behaviour (ticks, today highlight, archive, ticker) ----------
+  function start(D) {
+    var boxes = [];
+    var done = {};
+    try { done = JSON.parse(localStorage.getItem('study-done') || '{}') || {}; } catch (e) {}
+    var WSTART = D.range.start, WFIRST = D.range.firstWeek, WEND = D.range.end;
+    function weekKey() { var d = new Date(spain({ year: 'numeric', month: '2-digit', day: '2-digit' }, 'en-CA') + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); }
+    var wboxes = Array.prototype.slice.call(document.querySelectorAll('input[data-wid]')), wk = null;
+    function loadWeek() {
+      var k = weekKey(); if (k === wk) return; wk = k;
+      wboxes.forEach(function (b) { b.checked = !!done['w' + b.dataset.wid + '@' + wk]; });
+    }
+    function summary() {
+      var today = spain({ year: 'numeric', month: '2-digit', day: '2-digit' }, 'en-CA');
+      if (today >= WSTART) {
+        var w = { study: [0, 0], gym: [0, 0] };
+        wboxes.forEach(function (b) { if (b.closest('.row').hidden) return; w[b.dataset.group][1]++; if (b.checked) w[b.dataset.group][0]++; });
+        document.getElementById('summary').textContent = 'This week: Study ' + w.study[0] + '/' + w.study[1] + ' · Gym ' + w.gym[0] + '/' + w.gym[1];
+        return;
+      }
+      var c = { study: [0, 0], gym: [0, 0] };
+      boxes.forEach(function (b) { c[b.dataset.group][1]++; if (b.checked) c[b.dataset.group][0]++; });
+      document.getElementById('summary').textContent = 'Study ' + c.study[0] + '/' + c.study[1] + ' · Gym ' + c.gym[0] + '/' + c.gym[1];
+    }
+    function save() { try { localStorage.setItem('study-done', JSON.stringify(done)); } catch (e) {} summary(); }
+    wboxes.forEach(function (b) {
+      b.addEventListener('change', function () { var k = 'w' + b.dataset.wid + '@' + wk; if (b.checked) done[k] = 1; else delete done[k]; save(); });
+    });
+    document.getElementById('clear').onclick = function () { done = {}; wboxes.forEach(function (b) { b.checked = false; }); save(); };
+
+    function tick() {
+      document.getElementById('clock').textContent = spain({ hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+      document.getElementById('clockdate').textContent = spain({ weekday: 'short', day: 'numeric', month: 'short' }) + ' · Spain';
+    }
+    // Weekly plan: show this week's date next to each day (from the first week)
+    function weekDates() {
+      var mon = weekKey(); if (mon < WFIRST) mon = WFIRST;
+      if (weekDates.k === mon) return; weekDates.k = mon;
+      document.querySelectorAll('.wd[data-dow]').forEach(function (el) {
+        var d = new Date(mon + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + +el.dataset.dow - 1);
+        el.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: el.dataset.long ? 'long' : 'short', day: 'numeric', month: el.dataset.long ? 'long' : 'short' }).format(d).replace(',', '');
+        var sec = el.closest('.wday'); if (sec) sec.dataset.day = d.toISOString().slice(0, 10);
+      });
+    }
+    // One-day overrides: rows with data-only="YYYY-MM-DD" replace that weekday's usual rows on that date only
+    function overrides() {
+      document.querySelectorAll('.wday').forEach(function (sec) {
+        var day = sec.dataset.day, aw = awayFor(day), has = !!sec.querySelector('.row[data-only="' + day + '"]');
+        sec.querySelectorAll('.row').forEach(function (r) { r.hidden = r.dataset.away ? !aw : aw ? true : r.dataset.only ? r.dataset.only !== day : has; });
+        var tg = sec.querySelector('header .tag'); if (!tg) return;
+        if (!tg.dataset.base) tg.dataset.base = tg.textContent;
+        var o = (OV[sec.dataset.dow] || {})[day];
+        tg.textContent = aw && aw.tag ? aw.tag : o && o.tag ? o.tag : tg.dataset.base;
+      });
+    }
+    // CS110 roadmap: each date's Programming Foundation block shows that day's topic
+    var RM = {};
+    document.querySelectorAll('.row[data-rdate]').forEach(function (r, i) { RM[r.dataset.rdate] = { n: i + 1, t: r.querySelector('.title').textContent, k: r.querySelector('.sub').textContent, r: r }; });
+    function roadmap(today) {
+      var key = today + '|' + (weekDates.k || ''); if (roadmap.k === key) return; roadmap.k = key;
+      document.querySelectorAll('.wday').forEach(function (sec) {
+        sec.querySelectorAll('.row').forEach(function (r) {
+          var ti = r.querySelector('.title'); if (!ti || ti.textContent.indexOf('Programming Foundation (CS110)') !== 0) return;
+          var sb = r.querySelector('.sub'); if (!sb) return;
+          if (sb.dataset.base === undefined) sb.dataset.base = sb.textContent;
+          var e = RM[r.dataset.only || sec.dataset.day];
+          sb.textContent = e ? 'Roadmap Day ' + e.n + ' · ' + e.k + ': ' + e.t : sb.dataset.base;
+        });
+      });
+      var all = Object.keys(RM).sort(), dn = 0, bx = document.getElementById('rmnext'); bx.textContent = '';
+      all.forEach(function (d) { var r = RM[d].r; r.classList.toggle('past', d < today); r.classList.toggle('rm-today', d === today); if (d < today) dn++; });
+      document.getElementById('rmfill').style.width = Math.round(100 * Math.min(dn + (RM[today] ? 1 : 0), all.length) / all.length) + '%';
+      var e = RM[today], tag = document.getElementById('rmtag');
+      if (e) tag.textContent = 'Day ' + e.n + ' of ' + all.length + ' today · ' + fmtDay(all[0]) + ' – ' + fmtDay(all[all.length - 1]);
+      else if (today > all[all.length - 1]) tag.textContent = 'All ' + all.length + ' days done';
+      all.filter(function (d) { return d >= today; }).slice(0, 7).forEach(function (d) { var c = RM[d].r.cloneNode(true); c.removeAttribute('data-rdate'); c.classList.remove('rm-today', 'past'); if (d === today) c.classList.add('now'); bx.appendChild(c); });
+    }
+    function mark() {
+      var today = spain({ year: 'numeric', month: '2-digit', day: '2-digit' }, 'en-CA');
+      var now = today + ' ' + spain({ hour: '2-digit', minute: '2-digit', hour12: false });
+      document.querySelectorAll('.row[data-start]').forEach(function (r) {
+        var s = r.dataset.start, e = r.dataset.end, on = s <= now && now < e;
+        r.classList.toggle('past', e <= now); r.classList.toggle('now', on);
+      });
+      weekDates(); overrides(); roadmap(today); loadWeek(); summary();
+      var dow = (new Date(today + 'T12:00:00Z').getUTCDay() + 6) % 7 + 1, hm = now.slice(11), inRange = today >= WFIRST && today <= WEND;
+      document.querySelectorAll('.row[data-dow]').forEach(function (r) { r.classList.toggle('now', inRange && +r.dataset.dow === dow && r.dataset.s <= hm && hm < r.dataset.e); });
+      document.querySelectorAll('.day, .wday').forEach(function (d) { d.classList.toggle('is-today', d.dataset.day === today); });
+      // Weekly plan: days of this week that are over leave the plan (they are kept, hour by hour, in the Archive below)
+      document.querySelectorAll('.wday').forEach(function (d) { d.hidden = !!d.dataset.day && d.dataset.day < today; });
+      document.querySelectorAll('[data-countdown]').forEach(function (el) {
+        var n = Math.round((Date.parse(el.dataset.countdown) - Date.parse(today)) / 864e5);
+        if (n < 0 && !el.dataset.after) { el.className = 'pill off'; }
+        el.textContent = n > 1 ? 'In ' + n + ' days' : n === 1 ? 'Tomorrow' : n === 0 ? 'Today' : (el.dataset.after || 'Done');
+      });
+      function nm(r) { return r.querySelector('.title').textContent; }
+
+      // ---- Archive: finished items move to the bottom so the plan stays clean
+      var list = document.getElementById('archlist');
+      function archive(r, key) {
+        if (r.parentNode === list) return;
+        r.dataset.key = key; list.appendChild(r);
+      }
+      document.querySelectorAll('.row[data-start]').forEach(function (r) { if (r.dataset.end.slice(0, 10) < today) archive(r, r.dataset.start); });
+      document.querySelectorAll('.row [data-countdown]').forEach(function (el) {
+        var r = el.closest('.row'); if (!r.dataset.archiveAfter && el.dataset.countdown < today) archive(r, el.dataset.countdown + ' 00:00');
+      });
+      // Every finished day of the weekly plan goes to the Archive with its hourly schedule and the ticks Ali made
+      for (var d = new Date(WFIRST + 'T12:00:00Z'); ; d.setUTCDate(d.getUTCDate() + 1)) {
+        var ds = d.toISOString().slice(0, 10); if (ds >= today || ds > WEND) break;
+        if (list.querySelector('.archday[data-date="' + ds + '"]')) continue;
+        var wdow = (d.getUTCDay() + 6) % 7 + 1, src = document.querySelector('.wday[data-dow="' + wdow + '"]'); if (!src) continue;
+        var mk = new Date(d); mk.setUTCDate(mk.getUTCDate() - (wdow - 1)); mk = mk.toISOString().slice(0, 10);
+        var det = document.createElement('details'); det.className = 'panel archday'; det.dataset.date = ds; det.dataset.key = ds + ' 99:99';
+        var sm = document.createElement('summary'), lb = document.createElement('span'), tg = document.createElement('span');
+        lb.className = 'label'; lb.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' }).format(d).replace(',', '');
+        var aw = awayFor(ds), ov = (OV[wdow] || {})[ds], hasO = !!src.querySelector('.row[data-only="' + ds + '"]'), htg = src.querySelector('header .tag');
+        tg.className = 'tag'; tg.textContent = aw && aw.tag ? aw.tag : ov && ov.tag ? ov.tag : htg ? (htg.dataset.base || htg.textContent) : '';
+        var hb = 0, hd = 0;
+        sm.appendChild(lb); sm.appendChild(tg); det.appendChild(sm);
+        src.querySelectorAll('.row').forEach(function (r) {
+          if (r.dataset.away ? !aw : aw ? true : r.dataset.only ? r.dataset.only !== ds : hasO) return;
+          var c = r.cloneNode(true); c.removeAttribute('data-dow'); c.removeAttribute('data-only'); c.hidden = false; c.classList.remove('now');
+          var i = c.querySelector('input'); if (i) { hb++; i.checked = !!done['w' + i.dataset.wid + '@' + mk]; if (i.checked) hd++; i.removeAttribute('data-wid'); i.disabled = true; }
+          det.appendChild(c);
+        });
+        if (hb) tg.textContent += ' · ' + hd + '/' + hb + ' ticked';
+        list.appendChild(det);
+      }
+      Array.prototype.slice.call(list.children).sort(function (x, y) { return x.dataset.key < y.dataset.key ? 1 : -1; }).forEach(function (r) { list.appendChild(r); });
+      document.getElementById('archive').hidden = !list.children.length;
+      document.getElementById('archcount').textContent = list.children.length + (list.children.length === 1 ? ' item' : ' items');
+
+      // ---- What is on now / next (dated rows and the weekly plan)
+      var live = Array.prototype.slice.call(document.querySelectorAll('.row[data-start]')).filter(function (r) { return r.parentNode !== list && r.dataset.start.slice(11) !== '00:00'; })
+        .map(function (r) { return { r: r, s: r.dataset.start, e: r.dataset.end }; });
+      if (inRange) document.querySelectorAll('.row[data-dow="' + dow + '"]').forEach(function (r) { if (!r.hidden) live.push({ r: r, s: today + ' ' + r.dataset.s, e: today + ' ' + r.dataset.e }); });
+      live.sort(function (x, y) { return x.s < y.s ? -1 : x.s > y.s ? 1 : 0; });
+      var c = live.filter(function (x) { return x.s <= now && now < x.e; })[0], n = live.filter(function (x) { return x.s > now; })[0];
+      function tm(t) { var h = t.slice(11); return h === '23:59' || h === '24:00' ? 'bedtime' : h; }
+      var parts = [];
+      if (c) parts.push('Now: ' + nm(c.r) + (tm(c.e) === 'bedtime' ? '' : ' until ' + tm(c.e)));
+      if (n) parts.push('Next: ' + nm(n.r) + ' at ' + (n.s.slice(0, 10) === today ? '' : fmtDay(n.s.slice(0, 10)) + ' ') + n.s.slice(11));
+      var todo = live.filter(function (x) { var i = x.r.querySelector('input[type=checkbox]'); return i && !i.checked && x.s.slice(0, 10) === today && x.e > now; }).map(function (x) { return nm(x.r); });
+      if (todo.length) parts.push('Still to do today: ' + todo.join(' + '));
+      else if (live.some(function (x) { return x.s.slice(0, 10) === today && x.r.querySelector('input[type=checkbox]'); })) parts.push('All of today\'s blocks are done. Well done, Ali');
+      document.querySelectorAll('.row .pill.warn[data-countdown]').forEach(function (el) {
+        var r = el.closest('.row'); if (r.parentNode === list) return;
+        parts.push(nm(r).split(' · ')[0] + ': ' + el.textContent.toLowerCase() + ' (' + fmtDay(el.dataset.countdown) + ')');
+      });
+      if (!parts.length) parts.push('Plan finished');
+      var tk = document.getElementById('ticker'), txt = parts.join(' | ');
+      if (tk.dataset.txt !== txt) {
+        tk.dataset.txt = txt; tk.textContent = '';
+        parts.forEach(function (p) { var sp = document.createElement('span'); sp.textContent = p; tk.appendChild(sp); });
+        var dur = Math.max(25, Math.round(txt.length * 0.17)), cw = tk.parentNode.clientWidth, tw = tk.scrollWidth - cw;
+        tk.style.animationDuration = dur + 's';
+        tk.style.animationDelay = (cw > 0 && tw > 0 ? -(dur * 0.92 * cw / (cw + tw)) : 0) + 's';
+      }
+    }
+    document.addEventListener('change', function (e) { if (e.target.matches('input[type=checkbox]')) mark(); });
+    tick(); mark(); setInterval(tick, 1000); setInterval(mark, 30000);
+  }
+
+  // ---------- Load the data ----------
+  fetch('schedule.json?v=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (D) { render(D); start(D); })
+    .catch(function (err) {
+      var tk = document.getElementById('ticker'); tk.textContent = '';
+      var sp = document.createElement('span'); sp.textContent = 'Could not load schedule.json — refresh the page'; tk.appendChild(sp);
+      console.error(err);
+    });
 </script>
 </body>
 </html>
